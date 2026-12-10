@@ -1,0 +1,2654 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phiếu Học Tập Tương Tác - KHTN 9 (Bài 22 &amp; Bài 23)</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tone.js cho hiệu ứng âm thanh tương tác nhẹ nhàng -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <!-- Font chữ tiếng Việt sắc nét, tròn đẹp, dễ đọc trên màn hình lớn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       BIẾN CẤU HÌNH & NỀN PASTEL DỊU MẮT TOÀN MÀN HÌNH
+       ========================================================================= */
+    :root {
+      --base-font-scale: 1;
+      --navy-deep: #0b2c66;
+      --navy-mid: #16408a;
+      --navy-bright: #1e50a2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      /* Nền gradient màu pastel mềm mại, hài hòa */
+      background:
+        radial-gradient(circle at 12% 18%, rgba(254, 215, 226, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(191, 219, 254, 0.78) 0%, transparent 45%),
+        radial-gradient(circle at 82% 85%, rgba(209, 250, 229, 0.75) 0%, transparent 46%),
+        radial-gradient(circle at 16% 84%, rgba(233, 213, 255, 0.72) 0%, transparent 45%),
+        linear-gradient(135deg, #f5f9ff 0%, #fdf4ff 48%, #f0fdf8 100%);
+      background-attachment: fixed;
+      color: #162447;
+    }
+
+    /* Khu vực chữ tự động điều chỉnh tỉ lệ khi người dùng bấm nút A+/A- */
+    .scalable-content {
+      font-size: calc(1.18rem * var(--base-font-scale));
+      line-height: 1.7;
+    }
+
+    /* =========================================================================
+       HIỆU ỨNG TỰA BÀI 3D XANH ĐẬM NỔI BẬT
+       ========================================================================= */
+    .title-3d-navy {
+      color: #123e8c;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.25;
+      /* Tạo khối 3D xanh đậm nhiều lớp sắc nét + ánh sáng viền trên */
+      text-shadow:
+        0 1px 0 #0d3273,
+        0 2px 0 #0b2a63,
+        0 3px 0 #092354,
+        0 4px 0 #071c45,
+        0 5px 0 #051638,
+        0 6px 0 #04102b,
+        0 10px 18px rgba(7, 25, 66, 0.34),
+        0 2px 4px rgba(255, 255, 255, 0.55);
+      transform: perspective(600px) rotateX(6deg);
+      transform-origin: center bottom;
+      display: inline-block;
+    }
+
+    .subtitle-3d-navy {
+      color: #0f357a;
+      font-weight: 800;
+      text-shadow:
+        0 1px 0 #0a2559,
+        0 2px 0 #081d47,
+        0 4px 8px rgba(10, 35, 85, 0.22);
+    }
+
+    /* =========================================================================
+       THẺ NỘI DUNG PASTEL GLASSMORPHISM
+       ========================================================================= */
+    .pastel-card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(191, 219, 254, 0.85);
+      box-shadow: 0 12px 32px -10px rgba(15, 53, 122, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pastel-card:hover {
+      box-shadow: 0 16px 36px -10px rgba(15, 53, 122, 0.18);
+    }
+
+    /* Nút Tab 3D nổi bật */
+    .tab-btn {
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      border-bottom: 4px solid rgba(15, 45, 105, 0.2);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #103b88 0%, #1d56b8 100%);
+      color: #ffffff;
+      border-bottom: 4px solid #071e4a;
+      box-shadow: 0 8px 20px rgba(16, 59, 136, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .tab-btn:not(.active) {
+      background: rgba(255, 255, 255, 0.82);
+      color: #153c82;
+      border: 2px solid #bfdbfe;
+      border-bottom: 4px solid #93c5fd;
+    }
+
+    .tab-btn:not(.active):hover {
+      background: #eff6ff;
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================================
+       Ô ĐIỀN KHUYẾT TƯƠNG TÁC CHỮ LỚN
+       ========================================================================= */
+    .blank-input {
+      font-size: calc(1.12rem * var(--base-font-scale));
+      font-weight: 700;
+      color: #0e347a;
+      background: #f0f7ff;
+      border: 2px solid #93c5fd;
+      border-radius: 0.75rem;
+      padding: 0.38rem 0.75rem;
+      outline: none;
+      transition: all 0.2s ease;
+      max-width: 100%;
+    }
+
+    .blank-input:focus {
+      background: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22);
+    }
+
+    .blank-input.is-correct {
+      background: #ecfdf5 !important;
+      border-color: #10b981 !important;
+      color: #065f46 !important;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .blank-input.is-wrong {
+      background: #fff1f2 !important;
+      border-color: #f43f5e !important;
+      color: #9f1239 !important;
+      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.2);
+    }
+
+    .blank-input.is-partial {
+      background: #fffbeb !important;
+      border-color: #f59e0b !important;
+      color: #92400e !important;
+    }
+
+    /* =========================================================================
+       Ô CHỖ TRỐNG BẤM VÀO HIỆN ĐÁP ÁN TRỰC TIẾP
+       ========================================================================= */
+    .word-bank-box {
+      display: none !important;
+    }
+
+    .reveal-blank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      font-size: calc(1.12rem * var(--base-font-scale));
+      font-weight: 700;
+      color: #2563eb;
+      background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+      border: 2.5px dashed #60a5fa;
+      border-radius: 0.85rem;
+      padding: 0.4rem 0.9rem;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      vertical-align: middle;
+      line-height: 1.45;
+      max-width: 100%;
+    }
+
+    .reveal-blank:hover {
+      background: #dbeafe;
+      border-color: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(37, 99, 235, 0.18);
+    }
+
+    .reveal-blank:active {
+      transform: translateY(1px);
+    }
+
+    .reveal-blank.is-revealed {
+      color: #065f46;
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 2.5px solid #10b981;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.18);
+      animation: revealPop 0.25s ease-out;
+    }
+
+    .reveal-blank.is-revealed:hover {
+      background: #d1fae5;
+      border-color: #059669;
+    }
+
+    .reveal-blank.is-block {
+      display: flex;
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 0.65rem 1rem;
+    }
+
+    .reveal-blank.is-compact {
+      min-width: 4.2rem;
+      padding: 0.35rem 0.65rem;
+    }
+
+    @keyframes revealPop {
+      0% { transform: scale(0.95); opacity: 0.65; }
+      60% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* =========================================================================
+       THẺ HÓA CHẤT KÉO THẢ / CHỌN NHANH
+       ========================================================================= */
+    .chem-chip {
+      user-select: none;
+      cursor: grab;
+      transition: all 0.18s ease;
+      box-shadow: 0 4px 0 rgba(15, 53, 122, 0.18);
+    }
+
+    .chem-chip:active {
+      cursor: grabbing;
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(15, 53, 122, 0.18);
+    }
+
+    .chem-chip.selected-chip {
+      background: #1d4ed8 !important;
+      color: #ffffff !important;
+      border-color: #0b2c66 !important;
+      transform: scale(1.06);
+      box-shadow: 0 6px 14px rgba(29, 78, 216, 0.35);
+    }
+
+    .drop-zone {
+      min-height: 112px;
+      transition: all 0.2s ease;
+      border: 2.5px dashed #93c5fd;
+    }
+
+    .drop-zone.drag-over {
+      background: #dbeafe !important;
+      border-color: #1d4ed8 !important;
+      transform: scale(1.01);
+    }
+
+    /* Nút bấm nổi phong cách ứng dụng giáo dục */
+    .action-btn {
+      transition: all 0.16s ease;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    .action-btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .action-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    /* Hoạt ảnh mô phỏng ngọn lửa & giọt nước thí nghiệm Bài 23 */
+    @keyframes flameFlicker {
+      0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.95; }
+      50% { transform: scaleY(1.12) scaleX(0.92); opacity: 1; }
+    }
+
+    .flame-anim {
+      transform-origin: center bottom;
+      animation: flameFlicker 0.35s infinite ease-in-out;
+    }
+
+    @keyframes dropAppear {
+      0% { opacity: 0; transform: scale(0.3); }
+      100% { opacity: 0.9; transform: scale(1); }
+    }
+
+    .water-drop {
+      animation: dropAppear 0.7s ease forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tab-panel {
+      animation: fadeSlideIn 0.28s ease-out;
+    }
+
+    /* Thanh cuộn đẹp */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #eff6ff;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #93c5fd;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b82f6;
+    }
+  </style>
+</head>
+<body class="w-full min-h-screen flex flex-col">
+
+  <!-- =========================================================================
+       THANH ĐIỀU HƯỚNG & CÔNG CỤ CỐ ĐỊNH TRÊN CÙNG (FULL MÀN HÌNH)
+       ========================================================================= -->
+  <header class="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-md border-b-2 border-blue-200/80 shadow-sm">
+    <div class="w-full px-3 sm:px-6 lg:px-10 py-3 flex flex-wrap items-center justify-between gap-3">
+
+      <!-- Khu vực chuyển Tab: Mỗi bài là 1 tab -->
+      <nav class="flex flex-wrap items-center gap-2 sm:gap-3" aria-label="Chọn bài học">
+        <button
+          id="tab-btn-22"
+          type="button"
+          onclick="switchTab('bai22')"
+          class="tab-btn active px-4 sm:px-6 py-2.5 sm:py-3 rounded-2xl font-extrabold text-base sm:text-lg lg:text-xl flex items-center gap-2 cursor-pointer"
+        >
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-white/20 text-sm sm:text-base font-black">22</span>
+          <span>Bài 22: Hợp chất hữu cơ</span>
+        </button>
+
+        <button
+          id="tab-btn-23"
+          type="button"
+          onclick="switchTab('bai23')"
+          class="tab-btn px-4 sm:px-6 py-2.5 sm:py-3 rounded-2xl font-extrabold text-base sm:text-lg lg:text-xl flex items-center gap-2 cursor-pointer"
+        >
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-blue-100 text-blue-900 text-sm sm:text-base font-black" id="tab-badge-23">23</span>
+          <span>Bài 23: Alkane</span>
+        </button>
+      </nav>
+
+      <!-- Thanh công cụ nhanh: Cỡ chữ, Âm thanh, Ngân hàng từ, Chấm điểm, Đáp án, Toàn màn hình -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Tăng / Giảm cỡ chữ -->
+        <div class="flex items-center bg-blue-50 border-2 border-blue-200 rounded-xl p-1">
+          <button
+            type="button"
+            onclick="changeFontScale(-0.1)"
+            title="Giảm cỡ chữ"
+            class="px-2.5 py-1 rounded-lg font-extrabold text-blue-900 hover:bg-blue-200/70 transition cursor-pointer text-base"
+          >A-</button>
+          <span id="font-scale-label" class="px-2 text-sm font-bold text-blue-800">100%</span>
+          <button
+            type="button"
+            onclick="changeFontScale(0.1)"
+            title="Tăng cỡ chữ"
+            class="px-2.5 py-1 rounded-lg font-extrabold text-blue-900 hover:bg-blue-200/70 transition cursor-pointer text-base"
+          >A+</button>
+        </div>
+
+        <!-- Bật/Tắt âm thanh -->
+        <button
+          id="btn-sound"
+          type="button"
+          onclick="toggleSound()"
+          title="Bật hoặc tắt âm thanh phản hồi"
+          class="action-btn px-3 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold text-sm sm:text-base border-2 border-purple-200 cursor-pointer"
+        >🔊 Âm thanh</button>
+
+        <!-- Mở / Ẩn tất cả chỗ trống trong bài hiện tại -->
+        <button
+          id="btn-reveal-all"
+          type="button"
+          onclick="toggleAllBlanksCurrentTab()"
+          title="Mở hoặc ẩn tất cả các chỗ trống trong bài hiện tại"
+          class="action-btn px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-sm sm:text-base border-2 border-amber-300 cursor-pointer"
+        >✨ Mở hết chỗ trống</button>
+
+        <!-- Nút Chấm điểm bài tập kéo thả / chọn chất -->
+        <button
+          type="button"
+          onclick="gradeCurrentTab()"
+          class="action-btn px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base cursor-pointer"
+        >✅ Chấm kéo thả</button>
+
+        <!-- Nút Hiện/Ẩn đáp án tổng hợp -->
+        <button
+          id="btn-toggle-answers"
+          type="button"
+          onclick="toggleAnswers()"
+          class="action-btn px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-sm sm:text-base cursor-pointer"
+        >👁️ Xem đáp án</button>
+
+        <!-- Nút Làm lại -->
+        <button
+          type="button"
+          onclick="openResetModal()"
+          class="action-btn px-3 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-sm sm:text-base border-2 border-rose-200 cursor-pointer"
+        >🔄 Làm lại</button>
+
+        <!-- Nút Toàn màn hình -->
+        <button
+          id="btn-fullscreen"
+          type="button"
+          onclick="toggleFullscreen()"
+          title="Chuyển chế độ toàn màn hình"
+          class="action-btn px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm sm:text-base border-2 border-slate-300 cursor-pointer"
+        >⛶ Full</button>
+      </div>
+    </div>
+
+    <!-- Thanh tiến độ + điểm số trực tiếp -->
+    <div class="w-full px-3 sm:px-6 lg:px-10 pb-2.5 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-blue-50/70 via-purple-50/70 to-emerald-50/70">
+      <div class="flex items-center gap-3 flex-1 min-w-[220px]">
+        <span class="text-sm sm:text-base font-bold text-blue-950 whitespace-nowrap" id="progress-label">Tiến độ: 0%</span>
+        <div class="w-full h-3.5 bg-white/90 rounded-full overflow-hidden border border-blue-200 shadow-inner">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-600 via-indigo-500 to-emerald-500 transition-all duration-300 rounded-full" style="width: 0%;"></div>
+        </div>
+      </div>
+      <div id="score-badge" class="px-4 py-1 rounded-full bg-blue-900 text-white font-extrabold text-sm sm:text-base shadow">
+        Điểm hiện tại: Chưa chấm
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       KHU VỰC NỘI DUNG CHÍNH FULL MÀN HÌNH
+       ========================================================================= -->
+  <main class="w-full flex-1 px-3 sm:px-6 lg:px-12 py-6 sm:py-8 scalable-content">
+
+    <!-- =======================================================================
+         TAB 1: BÀI 22 - GIỚI THIỆU VỀ HỢP CHẤT HỮU CƠ
+         ======================================================================= -->
+    <section id="panel-bai22" class="tab-panel w-full space-y-7">
+
+      <!-- Tiêu đề 3D xanh đậm & Thông tin học sinh -->
+      <div class="pastel-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden bg-gradient-to-br from-blue-50/90 via-white/90 to-purple-50/90">
+        <div class="inline-block px-5 py-1.5 rounded-full bg-blue-900/10 border border-blue-800/20 text-blue-950 font-extrabold text-base sm:text-lg tracking-wider uppercase mb-3">
+          PHIẾU HỌC TẬP – KHOA HỌC TỰ NHIÊN 9
+        </div>
+        <div>
+          <h1 class="title-3d-navy text-3xl sm:text-5xl lg:text-6xl">
+            BÀI 22: GIỚI THIỆU VỀ HỢP CHẤT HỮU CƠ
+          </h1>
+        </div>
+
+        <!-- Thông tin Họ tên & Lớp (đồng bộ cả 2 tab) -->
+        <div class="mt-6 pt-5 border-t-2 border-blue-100 grid grid-cols-1 md:grid-cols-3 gap-4 text-left max-w-5xl mx-auto">
+          <label class="md:col-span-2 flex flex-col sm:flex-row sm:items-center gap-2 font-bold text-blue-950">
+            <span class="whitespace-nowrap">👤 Họ và tên:</span>
+            <input
+              type="text"
+              data-sync="studentName"
+              placeholder="Nhập họ và tên học sinh..."
+              class="blank-input w-full"
+            />
+          </label>
+          <label class="flex flex-col sm:flex-row sm:items-center gap-2 font-bold text-blue-950">
+            <span class="whitespace-nowrap">🏫 Lớp:</span>
+            <input
+              type="text"
+              data-sync="studentClass"
+              placeholder="Ví dụ: 9A1"
+              class="blank-input w-full"
+            />
+          </label>
+        </div>
+      </div>
+
+      <!-- PHẦN I: Khái niệm hợp chất hữu cơ và hóa học hữu cơ -->
+      <article class="pastel-card rounded-3xl p-5 sm:p-8 space-y-6 border-l-8 border-l-blue-800">
+        <h2 class="subtitle-3d-navy text-2xl sm:text-3xl flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-blue-900 text-white text-xl font-black shadow">I</span>
+          Khái niệm hợp chất hữu cơ và hóa học hữu cơ
+        </h2>
+
+        <!-- Câu 1 -->
+        <div class="bg-blue-50/75 rounded-2xl p-5 sm:p-6 border border-blue-200/80 space-y-4">
+          <div class="font-extrabold text-blue-950 text-xl sm:text-2xl">
+            Câu 1. Hoàn thành nội dung sau:
+          </div>
+
+          <!-- Ngân hàng từ gợi ý cho Câu 1 -->
+          <div class="word-bank-box flex flex-wrap items-center gap-2 p-3 rounded-xl bg-amber-50/90 border border-amber-200">
+            <span class="text-sm sm:text-base font-bold text-amber-900 mr-1">✨ Bấm vào ô trống rồi chọn từ:</span>
+            <button type="button" onclick="fillActiveInput('carbon')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">carbon</button>
+            <button type="button" onclick="fillActiveInput('CO, CO2, muối carbonate, carbide,...')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">CO, CO₂, muối carbonate, carbide,...</button>
+            <button type="button" onclick="fillActiveInput('các hợp chất hữu cơ')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">các hợp chất hữu cơ</button>
+          </div>
+
+          <div class="space-y-4 leading-loose">
+            <p class="flex flex-wrap items-center gap-2">
+              <span>– Hợp chất hữu cơ là hợp chất của nguyên tố</span>
+              <input
+                type="text"
+                id="b22_c1_1"
+                data-tab="bai22"
+                data-answer-type="keywords"
+                data-accept="carbon|cacbon|c"
+                data-display="carbon"
+                placeholder="..."
+                class="blank-input w-44 sm:w-52 text-center"
+              />
+              <span>, trừ</span>
+              <input
+                type="text"
+                id="b22_c1_2"
+                data-tab="bai22"
+                data-answer-type="includes_any"
+                data-accept="co|co2|oxide|oxit|carbonate|cacbonat|carbide|cacbua|cyanide|xianua"
+                data-display="các oxide của carbon (CO, CO₂), muối carbonate, carbide,..."
+                placeholder="Nhập các ngoại lệ..."
+                class="blank-input flex-1 min-w-[260px]"
+              />
+            </p>
+
+            <p class="flex flex-wrap items-center gap-2">
+              <span>– Hóa học hữu cơ là ngành hóa học chuyên nghiên cứu về</span>
+              <input
+                type="text"
+                id="b22_c1_3"
+                data-tab="bai22"
+                data-answer-type="includes_any"
+                data-accept="hợp chất hữu cơ|hop chat huu co"
+                data-display="các hợp chất hữu cơ (và sự chuyển hóa của chúng)"
+                placeholder="Nhập nội dung..."
+                class="blank-input flex-1 min-w-[260px]"
+              />
+            </p>
+          </div>
+
+          <div class="answer-reveal hidden p-4 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 font-semibold">
+            ✅ <strong>Đáp án chuẩn:</strong><br />
+            – Hợp chất hữu cơ là hợp chất của nguyên tố <u>carbon</u>, trừ <u>các oxide của carbon (CO, CO₂), muối carbonate, carbide, cyanide,...</u><br />
+            – Hóa học hữu cơ là ngành hóa học chuyên nghiên cứu về <u>các hợp chất hữu cơ</u>.
+          </div>
+        </div>
+
+        <!-- Câu 2: Kéo thả / Bấm chọn phân loại hợp chất hữu cơ và vô cơ -->
+        <div class="bg-purple-50/70 rounded-2xl p-5 sm:p-6 border border-purple-200/80 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-extrabold text-blue-950 text-xl sm:text-2xl">
+              Câu 2. Phân loại các chất sau thành hợp chất hữu cơ và hợp chất vô cơ:
+            </div>
+            <span class="text-sm sm:text-base font-semibold text-purple-900 bg-white/80 px-3 py-1 rounded-full border border-purple-200">
+              👆 Kéo thả hoặc bấm chọn chất rồi bấm vào cột
+            </span>
+          </div>
+
+          <!-- Kho thẻ chất Câu 2 -->
+          <div
+            id="pool-b22-c2"
+            data-group="b22_c2"
+            data-zone="pool"
+            class="drop-zone bg-white/90 rounded-2xl p-4 flex flex-wrap items-center justify-center gap-3"
+          >
+            <!-- Render bằng JS -->
+          </div>
+
+          <!-- Bảng 2 cột phân loại -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-2xl overflow-hidden border-2 border-emerald-300 bg-white/90 shadow-sm flex flex-col">
+              <div class="bg-emerald-700 text-white font-extrabold text-center py-3 px-4 text-lg sm:text-xl">
+                🌿 Hợp chất hữu cơ
+              </div>
+              <div
+                id="zone-b22-c2-organic"
+                data-group="b22_c2"
+                data-zone="organic"
+                onclick="placeSelectedChip('b22_c2', 'organic')"
+                class="drop-zone flex-1 p-4 flex flex-wrap items-start content-start gap-3 bg-emerald-50/40 cursor-pointer"
+              ></div>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden border-2 border-sky-300 bg-white/90 shadow-sm flex flex-col">
+              <div class="bg-sky-700 text-white font-extrabold text-center py-3 px-4 text-lg sm:text-xl">
+                🪨 Hợp chất vô cơ
+              </div>
+              <div
+                id="zone-b22-c2-inorganic"
+                data-group="b22_c2"
+                data-zone="inorganic"
+                onclick="placeSelectedChip('b22_c2', 'inorganic')"
+                class="drop-zone flex-1 p-4 flex flex-wrap items-start content-start gap-3 bg-sky-50/40 cursor-pointer"
+              ></div>
+            </div>
+          </div>
+
+          <div class="answer-reveal hidden p-4 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 font-semibold">
+            ✅ <strong>Đáp án chuẩn:</strong><br />
+            – <strong>Hợp chất hữu cơ:</strong> CH<sub>4</sub>, C<sub>2</sub>H<sub>6</sub>O, C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>, CH<sub>3</sub>COOH.<br />
+            – <strong>Hợp chất vô cơ:</strong> CO<sub>2</sub>, CaCO<sub>3</sub>.
+          </div>
+        </div>
+      </article>
+
+      <!-- PHẦN II: Công thức phân tử và công thức cấu tạo -->
+      <article class="pastel-card rounded-3xl p-5 sm:p-8 space-y-6 border-l-8 border-l-indigo-800">
+        <h2 class="subtitle-3d-navy text-2xl sm:text-3xl flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-indigo-900 text-white text-xl font-black shadow">II</span>
+          Công thức phân tử và công thức cấu tạo
+        </h2>
+
+        <!-- Câu 3 -->
+        <div class="bg-indigo-50/70 rounded-2xl p-5 sm:p-6 border border-indigo-200/80 space-y-4">
+          <div class="font-extrabold text-blue-950 text-xl sm:text-2xl">
+            Câu 3. Điền từ thích hợp vào chỗ trống:
+          </div>
+
+          <div class="word-bank-box flex flex-wrap items-center gap-2 p-3 rounded-xl bg-amber-50/90 border border-amber-200">
+            <span class="text-sm sm:text-base font-bold text-amber-900 mr-1">✨ Gợi ý từ:</span>
+            <button type="button" onclick="fillActiveInput('thành phần nguyên tố')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">thành phần nguyên tố</button>
+            <button type="button" onclick="fillActiveInput('số lượng nguyên tử')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">số lượng nguyên tử</button>
+            <button type="button" onclick="fillActiveInput('thành phần phân tử')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">thành phần phân tử</button>
+            <button type="button" onclick="fillActiveInput('trật tự liên kết')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">trật tự liên kết</button>
+          </div>
+
+          <div class="space-y-4 leading-loose">
+            <p class="flex flex-wrap items-center gap-2">
+              <span>– Công thức phân tử cho biết</span>
+              <input
+                type="text"
+                id="b22_c3_1"
+                data-tab="bai22"
+                data-answer-type="includes_any"
+                data-accept="thành phần|thanh phan|các nguyên tố|cac nguyen to|nguyên tố|nguyen to"
+                data-display="thành phần nguyên tố"
+                placeholder="..."
+                class="blank-input w-64 sm:w-72"
+              />
+              <span>và</span>
+              <input
+                type="text"
+                id="b22_c3_2"
+                data-tab="bai22"
+                data-answer-type="includes_any"
+                data-accept="số lượng|so luong|số nguyên tử|so nguyen tu"
+                data-display="số lượng nguyên tử"
+                placeholder="..."
+                class="blank-input w-64 sm:w-72"
+              />
+              <span>của mỗi nguyên tố trong phân tử.</span>
+            </p>
+
+            <p class="flex flex-wrap items-center gap-2">
+              <span>– Công thức cấu tạo cho biết</span>
+              <input
+                type="text"
+                id="b22_c3_3"
+                data-tab="bai22"
+                data-answer-type="includes_any"
+                data-accept="thành phần|thanh phan|thứ tự|thu tu|trật tự|trat tu|cách thức|cach thuc"
+                data-display="thành phần phân tử"
+                placeholder="..."
+                class="blank-input w-64 sm:w-72"
+              />
+              <span>và</span>
+              <input
+                type="text"
+                id="b22_c3_4"
+                data-tab="bai22"
+                data-answer-type="includes_any"
+                data-accept="trật tự|trat tu|thứ tự|thu tu|cách thức|cach thuc|liên kết|lien ket"
+                data-display="trật tự liên kết"
+                placeholder="..."
+                class="blank-input w-64 sm:w-72"
+              />
+              <span>giữa các nguyên tử trong phân tử.</span>
+            </p>
+          </div>
+
+          <div class="answer-reveal hidden p-4 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 font-semibold">
+            ✅ <strong>Đáp án chuẩn:</strong><br />
+            – Công thức phân tử cho biết <u>thành phần nguyên tố</u> và <u>số lượng nguyên tử</u> của mỗi nguyên tố trong phân tử.<br />
+            – Công thức cấu tạo cho biết <u>thành phần phân tử</u> (hoặc cách thức liên kết) và <u>trật tự liên kết</u> giữa các nguyên tử trong phân tử.
+          </div>
+        </div>
+
+        <!-- Câu 4 -->
+        <div class="bg-pink-50/60 rounded-2xl p-5 sm:p-6 border border-pink-200/80 space-y-4">
+          <div class="font-extrabold text-blue-950 text-xl sm:text-2xl">
+            Câu 4. Viết công thức cấu tạo dạng thu gọn của các chất sau:
+          </div>
+
+          <!-- Bàn phím chèn nhanh nhóm nguyên tử -->
+          <div class="word-bank-box flex flex-wrap items-center gap-2 p-3 rounded-xl bg-amber-50/90 border border-amber-200">
+            <span class="text-sm sm:text-base font-bold text-amber-900 mr-1">⌨️ Bấm chèn nhanh:</span>
+            <button type="button" onclick="appendToActiveInput('CH3')" class="px-3 py-1 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">CH<sub>3</sub></button>
+            <button type="button" onclick="appendToActiveInput('CH2')" class="px-3 py-1 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">CH<sub>2</sub></button>
+            <button type="button" onclick="appendToActiveInput('-')" class="px-3 py-1 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">– (liên kết đơn)</button>
+            <button type="button" onclick="appendToActiveInput('=')" class="px-3 py-1 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">= (liên kết đôi)</button>
+            <button type="button" onclick="appendToActiveInput('OH')" class="px-3 py-1 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">OH</button>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border-2 border-blue-200 bg-white">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-blue-900 text-white">
+                  <th class="p-4 text-lg sm:text-xl font-extrabold w-2/5 border-r border-blue-700">Công thức phân tử</th>
+                  <th class="p-4 text-lg sm:text-xl font-extrabold w-3/5">Công thức cấu tạo dạng thu gọn</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y-2 divide-blue-100">
+                <tr class="hover:bg-blue-50/50">
+                  <td class="p-4 font-extrabold text-blue-950 text-xl sm:text-2xl border-r border-blue-100">C<sub>2</sub>H<sub>6</sub></td>
+                  <td class="p-3 sm:p-4">
+                    <input
+                      type="text"
+                      id="b22_c4_1"
+                      data-tab="bai22"
+                      data-answer-type="formula"
+                      data-accept="ch3-ch3|h3c-ch3"
+                      data-display="CH₃–CH₃"
+                      placeholder="Ví dụ: CH3-CH3"
+                      class="blank-input w-full"
+                    />
+                  </td>
+                </tr>
+                <tr class="hover:bg-blue-50/50">
+                  <td class="p-4 font-extrabold text-blue-950 text-xl sm:text-2xl border-r border-blue-100">C<sub>2</sub>H<sub>4</sub></td>
+                  <td class="p-3 sm:p-4">
+                    <input
+                      type="text"
+                      id="b22_c4_2"
+                      data-tab="bai22"
+                      data-answer-type="formula"
+                      data-accept="ch2=ch2|h2c=ch2"
+                      data-display="CH₂=CH₂"
+                      placeholder="Ví dụ: CH2=CH2"
+                      class="blank-input w-full"
+                    />
+                  </td>
+                </tr>
+                <tr class="hover:bg-blue-50/50">
+                  <td class="p-4 font-extrabold text-blue-950 text-xl sm:text-2xl border-r border-blue-100">
+                    C<sub>2</sub>H<sub>6</sub>O <span class="text-base sm:text-lg font-semibold text-indigo-700">(ethyl alcohol)</span>
+                  </td>
+                  <td class="p-3 sm:p-4">
+                    <input
+                      type="text"
+                      id="b22_c4_3"
+                      data-tab="bai22"
+                      data-answer-type="formula"
+                      data-accept="ch3-ch2-oh|ch3ch2oh|c2h5-oh|c2h5oh|ho-ch2-ch3"
+                      data-display="CH₃–CH₂–OH"
+                      placeholder="Ví dụ: CH3-CH2-OH"
+                      class="blank-input w-full"
+                    />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="answer-reveal hidden p-4 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 font-semibold">
+            ✅ <strong>Đáp án chuẩn:</strong>
+            C<sub>2</sub>H<sub>6</sub>: <strong>CH<sub>3</sub>–CH<sub>3</sub></strong> &nbsp;|&nbsp;
+            C<sub>2</sub>H<sub>4</sub>: <strong>CH<sub>2</sub>=CH<sub>2</sub></strong> &nbsp;|&nbsp;
+            C<sub>2</sub>H<sub>6</sub>O (ethyl alcohol): <strong>CH<sub>3</sub>–CH<sub>2</sub>–OH</strong>
+          </div>
+        </div>
+      </article>
+
+      <!-- PHẦN III: Đặc điểm cấu tạo hợp chất hữu cơ -->
+      <article class="pastel-card rounded-3xl p-5 sm:p-8 space-y-6 border-l-8 border-l-teal-700">
+        <h2 class="subtitle-3d-navy text-2xl sm:text-3xl flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-teal-800 text-white text-xl font-black shadow">III</span>
+          Đặc điểm cấu tạo hợp chất hữu cơ
+        </h2>
+
+        <div class="bg-teal-50/70 rounded-2xl p-5 sm:p-6 border border-teal-200/80 space-y-4">
+          <div class="font-extrabold text-blue-950 text-xl sm:text-2xl">
+            Câu 5. Hoàn thành các nhận định:
+          </div>
+
+          <div class="word-bank-box flex flex-wrap items-center gap-2 p-3 rounded-xl bg-amber-50/90 border border-amber-200">
+            <span class="text-sm sm:text-base font-bold text-amber-900 mr-1">✨ Gợi ý từ:</span>
+            <button type="button" onclick="fillActiveInput('IV')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">IV</button>
+            <button type="button" onclick="fillActiveInput('không phân nhánh')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">không phân nhánh</button>
+            <button type="button" onclick="fillActiveInput('phân nhánh')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">phân nhánh</button>
+            <button type="button" onclick="fillActiveInput('vòng')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">vòng</button>
+            <button type="button" onclick="fillActiveInput('thành phần phân tử')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">thành phần phân tử</button>
+            <button type="button" onclick="fillActiveInput('cấu tạo hóa học')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">cấu tạo hóa học</button>
+          </div>
+
+          <div class="space-y-4 leading-loose">
+            <p class="flex flex-wrap items-center gap-2">
+              <strong class="text-blue-900">a)</strong>
+              <span>Trong hợp chất hữu cơ, carbon có hóa trị</span>
+              <input
+                type="text"
+                id="b22_c5_1"
+                data-tab="bai22"
+                data-answer-type="keywords"
+                data-accept="iv|4|bốn|bon"
+                data-display="IV"
+                placeholder="..."
+                class="blank-input w-28 text-center"
+              />
+            </p>
+
+            <p class="flex flex-wrap items-center gap-2">
+              <strong class="text-blue-900">b)</strong>
+              <span>Các nguyên tử carbon có thể liên kết với nhau tạo thành mạch</span>
+              <input
+                type="text"
+                id="b22_c5_2"
+                data-tab="bai22"
+                data-unordered-group="b22_chains"
+                data-answer-type="unordered_set"
+                data-display="không phân nhánh"
+                placeholder="..."
+                class="blank-input w-52 text-center"
+              />
+              <span>, mạch</span>
+              <input
+                type="text"
+                id="b22_c5_3"
+                data-tab="bai22"
+                data-unordered-group="b22_chains"
+                data-answer-type="unordered_set"
+                data-display="phân nhánh"
+                placeholder="..."
+                class="blank-input w-44 text-center"
+              />
+              <span>và mạch</span>
+              <input
+                type="text"
+                id="b22_c5_4"
+                data-tab="bai22"
+                data-unordered-group="b22_chains"
+                data-answer-type="unordered_set"
+                data-display="vòng"
+                placeholder="..."
+                class="blank-input w-36 text-center"
+              />
+              <span>.</span>
+            </p>
+
+            <p class="flex flex-wrap items-center gap-2">
+              <strong class="text-blue-900">c)</strong>
+              <span>Tính chất của hợp chất hữu cơ phụ thuộc vào</span>
+              <input
+                type="text"
+                id="b22_c5_5"
+                data-tab="bai22"
+                data-unordered-group="b22_props"
+                data-answer-type="unordered_set"
+                data-display="thành phần phân tử"
+                placeholder="..."
+                class="blank-input w-64"
+              />
+              <span>và</span>
+              <input
+                type="text"
+                id="b22_c5_6"
+                data-tab="bai22"
+                data-unordered-group="b22_props"
+                data-answer-type="unordered_set"
+                data-display="cấu tạo hóa học"
+                placeholder="..."
+                class="blank-input w-64"
+              />
+              <span>.</span>
+            </p>
+          </div>
+
+          <div class="answer-reveal hidden p-4 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 font-semibold">
+            ✅ <strong>Đáp án chuẩn:</strong><br />
+            a) Hóa trị <u>IV</u>.<br />
+            b) Mạch <u>không phân nhánh</u> (mạch thẳng), mạch <u>phân nhánh</u> và mạch <u>vòng</u>.<br />
+            c) Phụ thuộc vào <u>thành phần phân tử</u> và <u>cấu tạo hóa học</u>.
+          </div>
+        </div>
+      </article>
+
+      <!-- PHẦN IV: Phân loại hợp chất hữu cơ -->
+      <article class="pastel-card rounded-3xl p-5 sm:p-8 space-y-6 border-l-8 border-l-sky-800">
+        <h2 class="subtitle-3d-navy text-2xl sm:text-3xl flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-sky-900 text-white text-xl font-black shadow">IV</span>
+          Phân loại hợp chất hữu cơ
+        </h2>
+
+        <!-- Câu 6 -->
+        <div class="bg-sky-50/75 rounded-2xl p-5 sm:p-6 border border-sky-200/80 space-y-4">
+          <div class="font-extrabold text-blue-950 text-xl sm:text-2xl">
+            Câu 6. Hoàn thành bảng sau:
+          </div>
+
+          <div class="word-bank-box flex flex-wrap items-center gap-2 p-3 rounded-xl bg-amber-50/90 border border-amber-200">
+            <span class="text-sm sm:text-base font-bold text-amber-900 mr-1">✨ Gợi ý từ:</span>
+            <button type="button" onclick="fillActiveInput('carbon')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">carbon</button>
+            <button type="button" onclick="fillActiveInput('hydrogen')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">hydrogen</button>
+            <button type="button" onclick="fillActiveInput('oxygen, nitrogen, chlorine,...')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">oxygen, nitrogen, chlorine,...</button>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border-2 border-blue-200 bg-white">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-blue-900 text-white">
+                  <th class="p-4 text-lg sm:text-xl font-extrabold w-1/3 border-r border-blue-700">Loại hợp chất</th>
+                  <th class="p-4 text-lg sm:text-xl font-extrabold w-2/3">Đặc điểm thành phần phân tử</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y-2 divide-blue-100">
+                <tr>
+                  <td class="p-4 font-extrabold text-blue-950 border-r border-blue-100">Hydrocarbon</td>
+                  <td class="p-4 leading-loose">
+                    Chỉ chứa nguyên tố
+                    <input
+                      type="text"
+                      id="b22_c6_1"
+                      data-tab="bai22"
+                      data-unordered-group="b22_hc_elems"
+                      data-answer-type="unordered_set"
+                      data-display="carbon"
+                      placeholder="..."
+                      class="blank-input w-40 text-center mx-1"
+                    />
+                    và
+                    <input
+                      type="text"
+                      id="b22_c6_2"
+                      data-tab="bai22"
+                      data-unordered-group="b22_hc_elems"
+                      data-answer-type="unordered_set"
+                      data-display="hydrogen"
+                      placeholder="..."
+                      class="blank-input w-40 text-center mx-1"
+                    />.
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-extrabold text-blue-950 border-r border-blue-100">Dẫn xuất của hydrocarbon</td>
+                  <td class="p-4 leading-loose">
+                    Ngoài carbon còn có nguyên tố khác như
+                    <input
+                      type="text"
+                      id="b22_c6_3"
+                      data-tab="bai22"
+                      data-answer-type="includes_any"
+                      data-accept="oxygen|oxi|o|nitrogen|nito|n|chlorine|clo|cl|halogen|lưu huỳnh|s"
+                      data-display="oxygen, nitrogen, chlorine,..."
+                      placeholder="Nhập các nguyên tố..."
+                      class="blank-input w-72 sm:w-80 mx-1"
+                    />
+                    và thường có hydrogen.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="answer-reveal hidden p-4 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 font-semibold">
+            ✅ <strong>Đáp án chuẩn:</strong><br />
+            – Hydrocarbon: Chỉ chứa nguyên tố <u>carbon</u> và <u>hydrogen</u>.<br />
+            – Dẫn xuất của hydrocarbon: Ngoài carbon còn có nguyên tố khác như <u>oxygen, nitrogen, chlorine,...</u> và thường có hydrogen.
+          </div>
+        </div>
+
+        <!-- Câu 7: Kéo thả / Bấm chọn phân loại Hydrocarbon & Dẫn xuất -->
+        <div class="bg-emerald-50/65 rounded-2xl p-5 sm:p-6 border border-emerald-200/80 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-extrabold text-blue-950 text-xl sm:text-2xl">
+              Câu 7. Phân loại các chất sau:
+            </div>
+            <span class="text-sm sm:text-base font-semibold text-emerald-900 bg-white/80 px-3 py-1 rounded-full border border-emerald-200">
+              👆 Kéo thả hoặc bấm chọn chất rồi bấm vào khung
+            </span>
+          </div>
+
+          <!-- Kho thẻ chất Câu 7 -->
+          <div
+            id="pool-b22-c7"
+            data-group="b22_c7"
+            data-zone="pool"
+            class="drop-zone bg-white/90 rounded-2xl p-4 flex flex-wrap items-center justify-center gap-3"
+          ></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-2xl overflow-hidden border-2 border-blue-300 bg-white/90 shadow-sm flex flex-col">
+              <div class="bg-blue-800 text-white font-extrabold text-center py-3 px-4 text-lg sm:text-xl">
+                🔥 Hydrocarbon
+              </div>
+              <div
+                id="zone-b22-c7-hc"
+                data-group="b22_c7"
+                data-zone="hc"
+                onclick="placeSelectedChip('b22_c7', 'hc')"
+                class="drop-zone flex-1 p-4 flex flex-wrap items-start content-start gap-3 bg-blue-50/40 cursor-pointer"
+              ></div>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden border-2 border-violet-300 bg-white/90 shadow-sm flex flex-col">
+              <div class="bg-violet-800 text-white font-extrabold text-center py-3 px-4 text-lg sm:text-xl">
+                🧪 Dẫn xuất của hydrocarbon
+              </div>
+              <div
+                id="zone-b22-c7-deriv"
+                data-group="b22_c7"
+                data-zone="deriv"
+                onclick="placeSelectedChip('b22_c7', 'deriv')"
+                class="drop-zone flex-1 p-4 flex flex-wrap items-start content-start gap-3 bg-violet-50/40 cursor-pointer"
+              ></div>
+            </div>
+          </div>
+
+          <div class="answer-reveal hidden p-4 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 font-semibold">
+            ✅ <strong>Đáp án chuẩn:</strong><br />
+            – <strong>Hydrocarbon:</strong> CH<sub>4</sub>, C<sub>2</sub>H<sub>4</sub>, C<sub>3</sub>H<sub>8</sub>.<br />
+            – <strong>Dẫn xuất của hydrocarbon:</strong> CH<sub>3</sub>Cl, C<sub>2</sub>H<sub>5</sub>OH, CH<sub>3</sub>COOH.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: BÀI 23 - ALKANE
+         ======================================================================= -->
+    <section id="panel-bai23" class="tab-panel hidden w-full space-y-7">
+
+      <!-- Tiêu đề 3D xanh đậm & Thông tin học sinh -->
+      <div class="pastel-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden bg-gradient-to-br from-emerald-50/90 via-white/90 to-sky-50/90">
+        <div class="inline-block px-5 py-1.5 rounded-full bg-blue-900/10 border border-blue-800/20 text-blue-950 font-extrabold text-base sm:text-lg tracking-wider uppercase mb-3">
+          PHIẾU HỌC TẬP – KHOA HỌC TỰ NHIÊN 9
+        </div>
+        <div>
+          <h1 class="title-3d-navy text-3xl sm:text-5xl lg:text-6xl">
+            BÀI 23: ALKANE
+          </h1>
+        </div>
+
+        <!-- Thông tin Họ tên & Lớp đồng bộ -->
+        <div class="mt-6 pt-5 border-t-2 border-blue-100 grid grid-cols-1 md:grid-cols-3 gap-4 text-left max-w-5xl mx-auto">
+          <label class="md:col-span-2 flex flex-col sm:flex-row sm:items-center gap-2 font-bold text-blue-950">
+            <span class="whitespace-nowrap">👤 Họ và tên:</span>
+            <input
+              type="text"
+              data-sync="studentName"
+              placeholder="Nhập họ và tên học sinh..."
+              class="blank-input w-full"
+            />
+          </label>
+          <label class="flex flex-col sm:flex-row sm:items-center gap-2 font-bold text-blue-950">
+            <span class="whitespace-nowrap">🏫 Lớp:</span>
+            <input
+              type="text"
+              data-sync="studentClass"
+              placeholder="Ví dụ: 9A1"
+              class="blank-input w-full"
+            />
+          </label>
+        </div>
+      </div>
+
+      <!-- PHẦN I: Khái niệm hydrocarbon, alkane -->
+      <article class="pastel-card rounded-3xl p-5 sm:p-8 space-y-6 border-l-8 border-l-blue-800">
+        <h2 class="subtitle-3d-navy text-2xl sm:text-3xl flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-blue-900 text-white text-xl font-black shadow">I</span>
+          Khái niệm hydrocarbon, alkane
+        </h2>
+
+        <!-- Câu 1 -->
+        <div class="bg-blue-50/75 rounded-2xl p-5 sm:p-6 border border-blue-200/80 space-y-4">
+          <div class="font-extrabold text-blue-950 text-xl sm:text-2xl">
+            Câu 1. Hoàn thành các khái niệm sau:
+          </div>
+
+          <div class="word-bank-box flex flex-wrap items-center gap-2 p-3 rounded-xl bg-amber-50/90 border border-amber-200">
+            <span class="text-sm sm:text-base font-bold text-amber-900 mr-1">✨ Gợi ý từ:</span>
+            <button type="button" onclick="fillActiveInput('carbon')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">carbon</button>
+            <button type="button" onclick="fillActiveInput('hydrogen')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">hydrogen</button>
+            <button type="button" onclick="fillActiveInput('hở')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">hở</button>
+            <button type="button" onclick="fillActiveInput('đơn')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">đơn</button>
+          </div>
+
+          <div class="space-y-4 leading-loose">
+            <p class="flex flex-wrap items-center gap-2">
+              <span>– Hydrocarbon là loại hợp chất hữu cơ mà thành phần phân tử chỉ chứa hai nguyên tố</span>
+              <input
+                type="text"
+                id="b23_c1_1"
+                data-tab="bai23"
+                data-unordered-group="b23_hc_elems"
+                data-answer-type="unordered_set"
+                data-display="carbon"
+                placeholder="..."
+                class="blank-input w-40 text-center"
+              />
+              <span>và</span>
+              <input
+                type="text"
+                id="b23_c1_2"
+                data-tab="bai23"
+                data-unordered-group="b23_hc_elems"
+                data-answer-type="unordered_set"
+                data-display="hydrogen"
+                placeholder="..."
+                class="blank-input w-40 text-center"
+              />.
+            </p>
+
+            <p class="flex flex-wrap items-center gap-2">
+              <span>– Alkane là những hydrocarbon mạch</span>
+              <input
+                type="text"
+                id="b23_c1_3"
+                data-tab="bai23"
+                data-answer-type="keywords"
+                data-accept="hở|ho"
+                data-display="hở"
+                placeholder="..."
+                class="blank-input w-36 text-center"
+              />
+              <span>, trong phân tử chỉ chứa các liên kết</span>
+              <input
+                type="text"
+                id="b23_c1_4"
+                data-tab="bai23"
+                data-answer-type="keywords"
+                data-accept="đơn|don"
+                data-display="đơn"
+                placeholder="..."
+                class="blank-input w-36 text-center"
+              />.
+            </p>
+          </div>
+
+          <div class="answer-reveal hidden p-4 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 font-semibold">
+            ✅ <strong>Đáp án chuẩn:</strong><br />
+            – Hydrocarbon chỉ chứa hai nguyên tố <u>carbon</u> và <u>hydrogen</u>.<br />
+            – Alkane là những hydrocarbon mạch <u>hở</u>, trong phân tử chỉ chứa các liên kết <u>đơn</u>.
+          </div>
+        </div>
+
+        <!-- Câu 2: Chọn nhiều thẻ Alkane -->
+        <div class="bg-violet-50/70 rounded-2xl p-5 sm:p-6 border border-violet-200/80 space-y-4">
+          <div class="font-extrabold text-blue-950 text-xl sm:text-2xl">
+            Câu 2. Cho các chất: CH<sub>4</sub>, C<sub>2</sub>H<sub>4</sub>, C<sub>2</sub>H<sub>6</sub>, C<sub>2</sub>H<sub>5</sub>OH, C<sub>3</sub>H<sub>8</sub>.
+          </div>
+          <p class="font-semibold text-violet-950">👆 Hãy bấm chọn tất cả các chất thuộc loại <strong>alkane</strong>:</p>
+
+          <div id="alkane-select-grid" class="flex flex-wrap gap-3 sm:gap-4 pt-1">
+            <!-- Render bằng JS -->
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white/90 border-2 border-violet-200 font-bold text-blue-950">
+            Các chất thuộc loại alkane đã chọn:
+            <span id="alkane-selected-preview" class="text-blue-700 ml-2">Chưa chọn chất nào</span>
+          </div>
+
+          <div class="answer-reveal hidden p-4 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 font-semibold">
+            ✅ <strong>Đáp án chuẩn:</strong> Các chất thuộc loại alkane là: <strong>CH<sub>4</sub>, C<sub>2</sub>H<sub>6</sub>, C<sub>3</sub>H<sub>8</sub></strong>.
+          </div>
+        </div>
+      </article>
+
+      <!-- PHẦN II: Cấu tạo phân tử và danh pháp của alkane -->
+      <article class="pastel-card rounded-3xl p-5 sm:p-8 space-y-6 border-l-8 border-l-indigo-800">
+        <h2 class="subtitle-3d-navy text-2xl sm:text-3xl flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-indigo-900 text-white text-xl font-black shadow">II</span>
+          Cấu tạo phân tử và danh pháp của alkane
+        </h2>
+
+        <!-- Câu 3 -->
+        <div class="bg-indigo-50/70 rounded-2xl p-5 sm:p-6 border border-indigo-200/80 space-y-4">
+          <div class="font-extrabold text-blue-950 text-xl sm:text-2xl">
+            Câu 3. Hoàn thành bảng sau:
+          </div>
+
+          <div class="word-bank-box flex flex-wrap items-center gap-2 p-3 rounded-xl bg-amber-50/90 border border-amber-200">
+            <span class="text-sm sm:text-base font-bold text-amber-900 mr-1">✨ Gợi ý tên gọi &amp; nhóm:</span>
+            <button type="button" onclick="fillActiveInput('methane')" class="px-3 py-1 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">methane</button>
+            <button type="button" onclick="fillActiveInput('ethane')" class="px-3 py-1 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">ethane</button>
+            <button type="button" onclick="fillActiveInput('propane')" class="px-3 py-1 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">propane</button>
+            <button type="button" onclick="fillActiveInput('butane')" class="px-3 py-1 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">butane</button>
+            <span class="mx-1 text-amber-500">|</span>
+            <button type="button" onclick="appendToActiveInput('CH3')" class="px-2.5 py-1 rounded-xl bg-white border-2 border-blue-300 font-bold text-blue-900 hover:bg-blue-100 cursor-pointer">+CH<sub>3</sub></button>
+            <button type="button" onclick="appendToActiveInput('-CH2')" class="px-2.5 py-1 rounded-xl bg-white border-2 border-blue-300 font-bold text-blue-900 hover:bg-blue-100 cursor-pointer">–CH<sub>2</sub></button>
+            <button type="button" onclick="appendToActiveInput('-CH3')" class="px-2.5 py-1 rounded-xl bg-white border-2 border-blue-300 font-bold text-blue-900 hover:bg-blue-100 cursor-pointer">–CH<sub>3</sub></button>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border-2 border-blue-200 bg-white">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-blue-900 text-white">
+                  <th class="p-4 text-lg sm:text-xl font-extrabold w-1/5 border-r border-blue-700">Công thức phân tử</th>
+                  <th class="p-4 text-lg sm:text-xl font-extrabold w-1/2 border-r border-blue-700">Công thức cấu tạo thu gọn</th>
+                  <th class="p-4 text-lg sm:text-xl font-extrabold w-3/10">Tên gọi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y-2 divide-blue-100">
+                <tr>
+                  <td class="p-4 font-extrabold text-blue-950 text-xl sm:text-2xl border-r border-blue-100">CH<sub>4</sub></td>
+                  <td class="p-3 border-r border-blue-100">
+                    <input type="text" id="b23_c3_f1" data-tab="bai23" data-answer-type="formula" data-accept="ch4" data-display="CH₄" placeholder="..." class="blank-input w-full" />
+                  </td>
+                  <td class="p-3">
+                    <input type="text" id="b23_c3_n1" data-tab="bai23" data-answer-type="keywords" data-accept="methane|metan" data-display="methane" placeholder="..." class="blank-input w-full" />
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-extrabold text-blue-950 text-xl sm:text-2xl border-r border-blue-100">C<sub>2</sub>H<sub>6</sub></td>
+                  <td class="p-3 border-r border-blue-100">
+                    <input type="text" id="b23_c3_f2" data-tab="bai23" data-answer-type="formula" data-accept="ch3-ch3" data-display="CH₃–CH₃" placeholder="..." class="blank-input w-full" />
+                  </td>
+                  <td class="p-3">
+                    <input type="text" id="b23_c3_n2" data-tab="bai23" data-answer-type="keywords" data-accept="ethane|etan" data-display="ethane" placeholder="..." class="blank-input w-full" />
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-extrabold text-blue-950 text-xl sm:text-2xl border-r border-blue-100">C<sub>3</sub>H<sub>8</sub></td>
+                  <td class="p-3 border-r border-blue-100">
+                    <input type="text" id="b23_c3_f3" data-tab="bai23" data-answer-type="formula" data-accept="ch3-ch2-ch3|ch3ch2ch3" data-display="CH₃–CH₂–CH₃" placeholder="..." class="blank-input w-full" />
+                  </td>
+                  <td class="p-3">
+                    <input type="text" id="b23_c3_n3" data-tab="bai23" data-answer-type="keywords" data-accept="propane|propan" data-display="propane" placeholder="..." class="blank-input w-full" />
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-extrabold text-blue-950 text-xl sm:text-2xl border-r border-blue-100">C<sub>4</sub>H<sub>10</sub></td>
+                  <td class="p-3 border-r border-blue-100">
+                    <input type="text" id="b23_c3_f4" data-tab="bai23" data-answer-type="formula" data-accept="ch3-ch2-ch2-ch3|ch3ch2ch2ch3|ch3-ch(ch3)-ch3|ch3-(ch2)2-ch3" data-display="CH₃–CH₂–CH₂–CH₃" placeholder="..." class="blank-input w-full" />
+                  </td>
+                  <td class="p-3">
+                    <input type="text" id="b23_c3_n4" data-tab="bai23" data-answer-type="keywords" data-accept="butane|butan|isobutane|isobutan|2-methylpropane" data-display="butane" placeholder="..." class="blank-input w-full" />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="answer-reveal hidden p-4 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 font-semibold">
+            ✅ <strong>Đáp án chuẩn:</strong><br />
+            • CH<sub>4</sub> → CH<sub>4</sub> (methane) &nbsp;|&nbsp;
+            • C<sub>2</sub>H<sub>6</sub> → CH<sub>3</sub>–CH<sub>3</sub> (ethane)<br />
+            • C<sub>3</sub>H<sub>8</sub> → CH<sub>3</sub>–CH<sub>2</sub>–CH<sub>3</sub> (propane) &nbsp;|&nbsp;
+            • C<sub>4</sub>H<sub>10</sub> → CH<sub>3</sub>–CH<sub>2</sub>–CH<sub>2</sub>–CH<sub>3</sub> (butane) [hoặc mạch nhánh CH<sub>3</sub>–CH(CH<sub>3</sub>)–CH<sub>3</sub>: isobutane]
+          </div>
+        </div>
+
+        <!-- Câu 4 -->
+        <div class="bg-pink-50/60 rounded-2xl p-5 sm:p-6 border border-pink-200/80 space-y-4">
+          <div class="font-extrabold text-blue-950 text-xl sm:text-2xl">
+            Câu 4. Điền từ hoặc công thức thích hợp vào chỗ trống:
+          </div>
+
+          <div class="word-bank-box flex flex-wrap items-center gap-2 p-3 rounded-xl bg-amber-50/90 border border-amber-200">
+            <span class="text-sm sm:text-base font-bold text-amber-900 mr-1">✨ Gợi ý:</span>
+            <button type="button" onclick="fillActiveInput('CnH2n+2')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">C<sub>n</sub>H<sub>2n+2</sub></button>
+            <button type="button" onclick="fillActiveInput('2')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">2</button>
+            <button type="button" onclick="fillActiveInput('-ane')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">-ane</button>
+          </div>
+
+          <div class="space-y-4 leading-loose">
+            <p class="flex flex-wrap items-center gap-2">
+              <span>– Công thức chung của alkane:</span>
+              <input type="text" id="b23_c4_1" data-tab="bai23" data-answer-type="formula" data-accept="cnh2n+2" data-display="CₙH₂ₙ₊₂" placeholder="Ví dụ: CnH2n+2" class="blank-input w-44 text-center" />
+              <span>(n ≥ 1).</span>
+            </p>
+            <p class="flex flex-wrap items-center gap-2">
+              <span>– Khi tăng thêm một nguyên tử carbon, số nguyên tử hydrogen tăng thêm</span>
+              <input type="text" id="b23_c4_2" data-tab="bai23" data-answer-type="keywords" data-accept="2|hai|2 nguyên tử|hai nguyên tử" data-display="2" placeholder="..." class="blank-input w-36 text-center" />
+              <span>.</span>
+            </p>
+            <p class="flex flex-wrap items-center gap-2">
+              <span>– Tên gọi của các alkane đều có đuôi</span>
+              <input type="text" id="b23_c4_3" data-tab="bai23" data-answer-type="keywords" data-accept="-ane|ane|an|-an" data-display="-ane" placeholder="..." class="blank-input w-36 text-center" />
+              <span>.</span>
+            </p>
+          </div>
+
+          <div class="answer-reveal hidden p-4 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 font-semibold">
+            ✅ <strong>Đáp án chuẩn:</strong> Công thức chung: <u>C<sub>n</sub>H<sub>2n+2</sub></u> (n ≥ 1) &nbsp;|&nbsp; Tăng thêm <u>2</u> nguyên tử hydrogen &nbsp;|&nbsp; Có đuôi <u>-ane</u>.
+          </div>
+        </div>
+      </article>
+
+      <!-- PHẦN III: Phản ứng cháy của alkane -->
+      <article class="pastel-card rounded-3xl p-5 sm:p-8 space-y-6 border-l-8 border-l-orange-600">
+        <h2 class="subtitle-3d-navy text-2xl sm:text-3xl flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-orange-700 text-white text-xl font-black shadow">III</span>
+          Phản ứng cháy của alkane
+        </h2>
+
+        <!-- Câu 5 + MÔ PHỎNG THÍ NGHIỆM TRỰC QUAN -->
+        <div class="bg-orange-50/70 rounded-2xl p-5 sm:p-6 border border-orange-200/80 space-y-5">
+          <div class="font-extrabold text-blue-950 text-xl sm:text-2xl">
+            Câu 5. Quan sát thí nghiệm đốt cháy butane và hoàn thành bảng:
+          </div>
+
+          <!-- Hộp mô phỏng thí nghiệm đốt cháy Butane -->
+          <div class="rounded-2xl bg-white/95 border-2 border-orange-200 p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-5 gap-5 items-center">
+            <div class="lg:col-span-2 flex flex-col items-center">
+              <!-- Hình vẽ SVG mô phỏng bình tam giác úp ngược + bật lửa gas butane -->
+              <svg viewBox="0 0 260 220" class="w-full max-w-[280px] h-auto" aria-label="Mô phỏng thí nghiệm đốt cháy butane">
+                <!-- Nền nhẹ -->
+                <rect x="0" y="0" width="260" height="220" rx="20" fill="#f8fafc" />
+                <!-- Bình tam giác úp ngược (hoặc xuôi khi rót nước vôi) -->
+                <g id="sim-flask-group" transition="transform 0.6s ease">
+                  <!-- Thân bình tam giác -->
+                  <path d="M98 22 L162 22 L152 60 L204 148 Q210 158 198 158 L62 158 Q50 158 56 148 L108 60 Z"
+                        fill="rgba(224, 242, 254, 0.45)" stroke="#1e3a8a" stroke-width="3.5" stroke-linejoin="round" />
+                  <!-- Lớp nước vôi trong ở đáy (hiện ở bước 2) -->
+                  <path id="sim-limewater" d="M74 128 L186 128 L198 150 Q200 155 194 155 L66 155 Q60 155 62 150 Z"
+                        fill="#e0f2fe" opacity="0" style="transition: all 0.9s ease;" />
+                  <!-- Các giọt nước ngưng tụ (hiện ở bước 1) -->
+                  <g id="sim-water-drops" opacity="0">
+                    <circle cx="96" cy="110" r="4" fill="#38bdf8" />
+                    <circle cx="114" cy="90" r="3.5" fill="#0ea5e9" />
+                    <circle cx="148" cy="86" r="4" fill="#38bdf8" />
+                    <circle cx="164" cy="112" r="4.5" fill="#0284c7" />
+                    <circle cx="132" cy="70" r="3" fill="#38bdf8" />
+                    <circle cx="84" cy="134" r="3.5" fill="#0ea5e9" />
+                    <circle cx="174" cy="136" r="3.5" fill="#38bdf8" />
+                    <!-- Lớp sương mờ -->
+                    <path d="M104 65 L156 65 L192 146 L68 146 Z" fill="rgba(186, 230, 253, 0.42)" />
+                  </g>
+                </g>
+
+                <!-- Bật lửa gas Butane -->
+                <g id="sim-lighter">
+                  <rect x="115" y="178" width="30" height="36" rx="5" fill="#ef4444" stroke="#7f1d1d" stroke-width="2" />
+                  <rect x="120" y="168" width="20" height="11" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1.5" />
+                  <text x="130" y="201" text-anchor="middle" font-size="9" font-weight="bold" fill="#ffffff">C4H10</text>
+                  <!-- Ngọn lửa (ẩn mặc định) -->
+                  <g id="sim-flame" opacity="0">
+                    <path class="flame-anim" d="M130 132 Q144 152 130 168 Q116 152 130 132 Z" fill="#f97316" />
+                    <path class="flame-anim" d="M130 144 Q138 156 130 167 Q122 156 130 144 Z" fill="#fde047" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="lg:col-span-3 space-y-3">
+              <div class="font-extrabold text-orange-900 text-lg sm:text-xl">🔬 Mô phỏng thí nghiệm trực tiếp:</div>
+              <p id="sim-status-text" class="text-slate-700 font-medium bg-orange-50 rounded-xl p-3 border border-orange-200">
+                Nhấn <strong>Bước 1</strong> để đốt khí butane dưới miệng bình tam giác khô, sau đó nhấn <strong>Bước 2</strong> để rót nước vôi trong vào bình và quan sát hiện tượng!
+              </p>
+              <div class="flex flex-wrap gap-2.5">
+                <button type="button" onclick="runButaneSim(1)" class="action-btn px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold cursor-pointer">
+                  🔥 Bước 1: Đốt khí butane
+                </button>
+                <button type="button" onclick="runButaneSim(2)" class="action-btn px-4 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold cursor-pointer">
+                  💧 Bước 2: Rót nước vôi trong
+                </button>
+                <button type="button" onclick="runButaneSim(0)" class="action-btn px-3.5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold cursor-pointer">
+                  ↺ Đặt lại
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bảng điền kết quả Câu 5 -->
+          <div class="word-bank-box flex flex-wrap items-center gap-2 p-3 rounded-xl bg-amber-50/90 border border-amber-200">
+            <span class="text-sm sm:text-base font-bold text-amber-900 mr-1">✨ Gợi ý:</span>
+            <button type="button" onclick="fillActiveInput('Có giọt nước nhỏ đọng trên thành bình')" class="px-3 py-1 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">Có giọt nước nhỏ đọng trên thành bình</button>
+            <button type="button" onclick="fillActiveInput('Nước (H2O)')" class="px-3 py-1 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">Nước (H₂O)</button>
+            <button type="button" onclick="fillActiveInput('Nước vôi trong bị vẩn đục')" class="px-3 py-1 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">Nước vôi trong bị vẩn đục</button>
+            <button type="button" onclick="fillActiveInput('CO2 (carbon dioxide)')" class="px-3 py-1 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">CO₂ (carbon dioxide)</button>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border-2 border-blue-200 bg-white">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-blue-900 text-white">
+                  <th class="p-4 text-lg sm:text-xl font-extrabold w-1/4 border-r border-blue-700">Nội dung quan sát</th>
+                  <th class="p-4 text-lg sm:text-xl font-extrabold w-2/5 border-r border-blue-700">Hiện tượng</th>
+                  <th class="p-4 text-lg sm:text-xl font-extrabold w-7/20">Sản phẩm được nhận biết</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y-2 divide-blue-100">
+                <tr>
+                  <td class="p-4 font-extrabold text-blue-950 border-r border-blue-100">Thành bình tam giác</td>
+                  <td class="p-3 border-r border-blue-100">
+                    <input type="text" id="b23_c5_1" data-tab="bai23" data-answer-type="includes_any" data-accept="giọt nước|giot nuoc|hơi nước|hoi nuoc|mờ|mo|ngưng tụ|ngung tu|nước|nuoc" data-display="Xuất hiện giọt nước nhỏ / hơi nước mờ" placeholder="Nhập hiện tượng..." class="blank-input w-full" />
+                  </td>
+                  <td class="p-3">
+                    <input type="text" id="b23_c5_2" data-tab="bai23" data-answer-type="includes_any" data-accept="h2o|nước|nuoc" data-display="H₂O (nước)" placeholder="Sản phẩm..." class="blank-input w-full" />
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-extrabold text-blue-950 border-r border-blue-100">Nước vôi trong</td>
+                  <td class="p-3 border-r border-blue-100">
+                    <input type="text" id="b23_c5_3" data-tab="bai23" data-answer-type="includes_any" data-accept="vẩn đục|van duc|đục|duc|kết tủa|ket tua|trắng|trang" data-display="Bị vẩn đục" placeholder="Nhập hiện tượng..." class="blank-input w-full" />
+                  </td>
+                  <td class="p-3">
+                    <input type="text" id="b23_c5_4" data-tab="bai23" data-answer-type="includes_any" data-accept="co2|carbon dioxide|cacbonic|khi co2" data-display="CO₂ (carbon dioxide)" placeholder="Sản phẩm..." class="blank-input w-full" />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="answer-reveal hidden p-4 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 font-semibold">
+            ✅ <strong>Đáp án chuẩn:</strong><br />
+            • Thành bình tam giác: <u>Xuất hiện các giọt nước nhỏ / mờ đi do hơi nước ngưng tụ</u> → Sản phẩm: <u>H<sub>2</sub>O (nước)</u>.<br />
+            • Nước vôi trong: <u>Bị vẩn đục</u> → Sản phẩm: <u>CO<sub>2</sub> (carbon dioxide)</u>.
+          </div>
+        </div>
+
+        <!-- Câu 6 -->
+        <div class="bg-blue-50/70 rounded-2xl p-5 sm:p-6 border border-blue-200/80 space-y-4">
+          <div class="font-extrabold text-blue-950 text-xl sm:text-2xl">
+            Câu 6. Hoàn thành kết luận:
+          </div>
+
+          <div class="word-bank-box flex flex-wrap items-center gap-2 p-3 rounded-xl bg-amber-50/90 border border-amber-200">
+            <span class="text-sm sm:text-base font-bold text-amber-900 mr-1">✨ Gợi ý:</span>
+            <button type="button" onclick="fillActiveInput('CO2 (carbon dioxide)')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">CO₂ (carbon dioxide)</button>
+            <button type="button" onclick="fillActiveInput('H2O (nước)')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">H₂O (nước)</button>
+            <button type="button" onclick="fillActiveInput('nhiệt')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">nhiệt</button>
+            <button type="button" onclick="fillActiveInput('khí CO (carbon monoxide)')" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">khí CO (carbon monoxide)</button>
+          </div>
+
+          <div class="space-y-4 leading-loose">
+            <p class="flex flex-wrap items-center gap-2">
+              <span>– Khi cháy hoàn toàn, alkane tạo thành</span>
+              <input type="text" id="b23_c6_1" data-tab="bai23" data-unordered-group="b23_burn_prod" data-answer-type="unordered_set" data-display="CO₂ (carbon dioxide)" placeholder="..." class="blank-input w-56 text-center" />
+              <span>và</span>
+              <input type="text" id="b23_c6_2" data-tab="bai23" data-unordered-group="b23_burn_prod" data-answer-type="unordered_set" data-display="H₂O (nước)" placeholder="..." class="blank-input w-48 text-center" />.
+            </p>
+            <p class="flex flex-wrap items-center gap-2">
+              <span>– Phản ứng cháy của alkane tỏa nhiều</span>
+              <input type="text" id="b23_c6_3" data-tab="bai23" data-answer-type="includes_any" data-accept="nhiệt|nhiet|năng lượng|nang luong" data-display="nhiệt" placeholder="..." class="blank-input w-44 text-center" />.
+            </p>
+            <p class="flex flex-wrap items-center gap-2">
+              <span>– Khi cháy không hoàn toàn, alkane có thể tạo thành muội than và</span>
+              <input type="text" id="b23_c6_4" data-tab="bai23" data-answer-type="includes_any" data-accept="co|carbon monoxide|cacbon oxit|khí độc|khi doc|hơi nước|h2o" data-display="carbon monoxide (CO)" placeholder="..." class="blank-input w-64 sm:w-72" />.
+            </p>
+          </div>
+
+          <div class="answer-reveal hidden p-4 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 font-semibold">
+            ✅ <strong>Đáp án chuẩn:</strong><br />
+            – Tạo thành <u>carbon dioxide (CO<sub>2</sub>)</u> và <u>nước (H<sub>2</sub>O)</u>.<br />
+            – Tỏa nhiều <u>nhiệt</u>.<br />
+            – Cháy không hoàn toàn tạo thành muội than và <u>carbon monoxide (khí CO độc hại)</u>.
+          </div>
+        </div>
+
+        <!-- Câu 7: Viết và cân bằng PTHH -->
+        <div class="bg-emerald-50/65 rounded-2xl p-5 sm:p-6 border border-emerald-200/80 space-y-4">
+          <div class="font-extrabold text-blue-950 text-xl sm:text-2xl">
+            Câu 7. Viết và cân bằng phương trình hóa học của phản ứng cháy hoàn toàn:
+          </div>
+
+          <div class="word-bank-box flex flex-wrap items-center gap-2 p-3 rounded-xl bg-amber-50/90 border border-amber-200">
+            <span class="text-sm sm:text-base font-bold text-amber-900 mr-1">⌨️ Bấm chèn nhanh sản phẩm:</span>
+            <button type="button" onclick="appendToActiveInput('CO2')" class="px-3 py-1 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">CO<sub>2</sub></button>
+            <button type="button" onclick="appendToActiveInput(' + ')" class="px-3 py-1 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">+</button>
+            <button type="button" onclick="appendToActiveInput('H2O')" class="px-3 py-1 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">H<sub>2</sub>O</button>
+            <span class="text-sm text-amber-800 ml-1">(Hệ số 1 có thể bỏ trống hoặc điền số 1)</span>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Phương trình 1: CH4 -->
+            <div class="p-4 rounded-2xl bg-white border-2 border-emerald-200 flex flex-wrap items-center gap-2 sm:gap-3 font-extrabold text-xl sm:text-2xl text-blue-950">
+              <input type="text" id="b23_eq1_a" data-tab="bai23" data-eq="1" placeholder="1" class="blank-input w-16 text-center" aria-label="Hệ số CH4" />
+              <span>CH<sub>4</sub> +</span>
+              <input type="text" id="b23_eq1_b" data-tab="bai23" data-eq="1" placeholder="?" class="blank-input w-16 text-center" aria-label="Hệ số O2" />
+              <span>O<sub>2</sub></span>
+              <span class="inline-flex flex-col items-center leading-none mx-1 text-orange-700">
+                <span class="text-sm font-bold">t°</span>
+                <span>━━▶</span>
+              </span>
+              <input type="text" id="b23_eq1_p" data-tab="bai23" data-eq="1" placeholder="CO2 + 2H2O" class="blank-input flex-1 min-w-[220px]" aria-label="Sản phẩm cháy CH4" />
+            </div>
+
+            <!-- Phương trình 2: C2H6 -->
+            <div class="p-4 rounded-2xl bg-white border-2 border-emerald-200 flex flex-wrap items-center gap-2 sm:gap-3 font-extrabold text-xl sm:text-2xl text-blue-950">
+              <input type="text" id="b23_eq2_a" data-tab="bai23" data-eq="2" placeholder="?" class="blank-input w-16 text-center" aria-label="Hệ số C2H6" />
+              <span>C<sub>2</sub>H<sub>6</sub> +</span>
+              <input type="text" id="b23_eq2_b" data-tab="bai23" data-eq="2" placeholder="?" class="blank-input w-16 text-center" aria-label="Hệ số O2" />
+              <span>O<sub>2</sub></span>
+              <span class="inline-flex flex-col items-center leading-none mx-1 text-orange-700">
+                <span class="text-sm font-bold">t°</span>
+                <span>━━▶</span>
+              </span>
+              <input type="text" id="b23_eq2_p" data-tab="bai23" data-eq="2" placeholder="4CO2 + 6H2O" class="blank-input flex-1 min-w-[220px]" aria-label="Sản phẩm cháy C2H6" />
+            </div>
+
+            <!-- Phương trình 3: C4H10 -->
+            <div class="p-4 rounded-2xl bg-white border-2 border-emerald-200 flex flex-wrap items-center gap-2 sm:gap-3 font-extrabold text-xl sm:text-2xl text-blue-950">
+              <input type="text" id="b23_eq3_a" data-tab="bai23" data-eq="3" placeholder="?" class="blank-input w-16 text-center" aria-label="Hệ số C4H10" />
+              <span>C<sub>4</sub>H<sub>10</sub> +</span>
+              <input type="text" id="b23_eq3_b" data-tab="bai23" data-eq="3" placeholder="?" class="blank-input w-16 text-center" aria-label="Hệ số O2" />
+              <span>O<sub>2</sub></span>
+              <span class="inline-flex flex-col items-center leading-none mx-1 text-orange-700">
+                <span class="text-sm font-bold">t°</span>
+                <span>━━▶</span>
+              </span>
+              <input type="text" id="b23_eq3_p" data-tab="bai23" data-eq="3" placeholder="8CO2 + 10H2O" class="blank-input flex-1 min-w-[220px]" aria-label="Sản phẩm cháy C4H10" />
+            </div>
+          </div>
+
+          <div class="answer-reveal hidden p-4 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 font-semibold space-y-1">
+            <div>✅ <strong>Đáp án chuẩn:</strong></div>
+            <div>• CH<sub>4</sub> + <strong>2</strong>O<sub>2</sub> —(t°)→ CO<sub>2</sub> + <strong>2</strong>H<sub>2</sub>O</div>
+            <div>• <strong>2</strong>C<sub>2</sub>H<sub>6</sub> + <strong>7</strong>O<sub>2</sub> —(t°)→ <strong>4</strong>CO<sub>2</sub> + <strong>6</strong>H<sub>2</sub>O</div>
+            <div>• <strong>2</strong>C<sub>4</sub>H<sub>10</sub> + <strong>13</strong>O<sub>2</sub> —(t°)→ <strong>8</strong>CO<sub>2</sub> + <strong>10</strong>H<sub>2</sub>O</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PHẦN IV: Ứng dụng làm nhiên liệu của alkane & Vận dụng -->
+      <article class="pastel-card rounded-3xl p-5 sm:p-8 space-y-6 border-l-8 border-l-teal-800">
+        <h2 class="subtitle-3d-navy text-2xl sm:text-3xl flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-teal-900 text-white text-xl font-black shadow">IV</span>
+          Ứng dụng làm nhiên liệu của alkane
+        </h2>
+
+        <!-- Câu 8 -->
+        <div class="bg-teal-50/70 rounded-2xl p-5 sm:p-6 border border-teal-200/80 space-y-4">
+          <div class="font-extrabold text-blue-950 text-xl sm:text-2xl">
+            Câu 8. Nêu ứng dụng làm nhiên liệu của alkane:
+          </div>
+
+          <div class="word-bank-box flex flex-wrap items-center gap-2 p-3 rounded-xl bg-amber-50/90 border border-amber-200">
+            <span class="text-sm sm:text-base font-bold text-amber-900 mr-1">✨ Gợi ý nhanh:</span>
+            <button type="button" onclick="fillActiveInput('Khí gas (propane, butane) dùng đun nấu, sưởi ấm, bật lửa')" class="px-3 py-1 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">Khí gas đun nấu, bật lửa</button>
+            <button type="button" onclick="fillActiveInput('Xăng, dầu diesel, dầu hỏa chạy động cơ ô tô, xe máy, máy bay')" class="px-3 py-1 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">Xăng, dầu chạy ô tô, xe máy, máy bay</button>
+            <button type="button" onclick="fillActiveInput('Nến (paraffin) dùng để thắp sáng, sưởi ấm')" class="px-3 py-1 rounded-xl bg-white border-2 border-amber-300 font-bold text-blue-900 hover:bg-amber-100 cursor-pointer">Nến (paraffin) thắp sáng</button>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border-2 border-blue-200 bg-white">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-blue-900 text-white">
+                  <th class="p-4 text-lg sm:text-xl font-extrabold w-1/3 border-r border-blue-700">Dạng nhiên liệu</th>
+                  <th class="p-4 text-lg sm:text-xl font-extrabold w-2/3">Ứng dụng</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y-2 divide-blue-100">
+                <tr>
+                  <td class="p-4 font-extrabold text-blue-950 border-r border-blue-100">🔥 Nhiên liệu khí hóa lỏng</td>
+                  <td class="p-3">
+                    <input type="text" id="b23_c8_1" data-tab="bai23" data-answer-type="includes_any" data-accept="gas|ga|đun nấu|dun nau|bật lửa|bat lua|sưởi|suoi|bếp|bep" data-display="Khí gas dùng đun nấu, sưởi ấm, bật lửa..." placeholder="Nhập ứng dụng..." class="blank-input w-full" />
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-extrabold text-blue-950 border-r border-blue-100">⛽ Nhiên liệu lỏng</td>
+                  <td class="p-3">
+                    <input type="text" id="b23_c8_2" data-tab="bai23" data-answer-type="includes_any" data-accept="xăng|xang|dầu|dau|ô tô|o to|xe máy|xe may|máy bay|may bay|động cơ|dong co|tàu|tau" data-display="Xăng, dầu diesel, dầu hỏa chạy động cơ ô tô, xe máy, máy bay..." placeholder="Nhập ứng dụng..." class="blank-input w-full" />
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-extrabold text-blue-950 border-r border-blue-100">🕯️ Nhiên liệu rắn</td>
+                  <td class="p-3">
+                    <input type="text" id="b23_c8_3" data-tab="bai23" data-answer-type="includes_any" data-accept="nến|nen|paraffin|parafin|thắp sáng|thap sang|sáp|sap" data-display="Nến (paraffin) dùng để thắp sáng..." placeholder="Nhập ứng dụng..." class="blank-input w-full" />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="answer-reveal hidden p-4 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 font-semibold">
+            ✅ <strong>Đáp án chuẩn:</strong><br />
+            • <strong>Nhiên liệu khí hóa lỏng:</strong> Khí gas (propane, butane) dùng để đun nấu trong gia đình, làm nhiên liệu bật lửa, lò sưởi.<br />
+            • <strong>Nhiên liệu lỏng:</strong> Xăng, dầu diesel, dầu hỏa dùng chạy động cơ ô tô, xe máy, máy bay, tàu thủy.<br />
+            • <strong>Nhiên liệu rắn:</strong> Nến (sáp paraffin) dùng để thắp sáng, sưởi ấm.
+          </div>
+        </div>
+
+        <!-- Vận dụng -->
+        <div class="bg-gradient-to-br from-sky-50/90 to-purple-50/90 rounded-2xl p-5 sm:p-6 border-2 border-blue-200 space-y-4">
+          <div class="font-extrabold text-blue-950 text-xl sm:text-2xl flex items-center gap-2">
+            <span>🌟 Vận dụng:</span>
+            <span>Vì sao alkane được sử dụng phổ biến làm nhiên liệu trong đời sống và sản xuất?</span>
+          </div>
+
+          <textarea
+            id="b23_vandung"
+            data-tab="bai23"
+            data-answer-type="includes_any"
+            data-accept="nhiệt|nhiet|dễ cháy|de chay|dầu mỏ|dau mo|khí thiên nhiên|khi thien nhien|dồi dào|doi dao|phổ biến|pho bien|giá|gia|vận chuyển|van chuyen|sạch|sach"
+            rows="3"
+            placeholder="Nhập câu trả lời của em tại đây (ví dụ: vì khi cháy tỏa nhiều nhiệt, nguồn trữ lượng dồi dào từ dầu mỏ và khí thiên nhiên...)"
+            class="blank-input w-full p-4 resize-y"
+          ></textarea>
+
+          <div class="answer-reveal hidden p-4 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 font-semibold">
+            ✅ <strong>Gợi ý đáp án Vận dụng:</strong><br />
+            Alkane được sử dụng phổ biến làm nhiên liệu vì:<br />
+            1. Phản ứng cháy của alkane <strong>tỏa nhiều nhiệt</strong>.<br />
+            2. Nguồn cung cấp <strong>dồi dào trong tự nhiên</strong> (có nhiều trong dầu mỏ, khí thiên nhiên, khí mỏ dầu).<br />
+            3. Dễ cháy, dễ bảo quản, dễ vận chuyển (ở dạng khí hóa lỏng, lỏng, rắn) và khi cháy hoàn toàn tạo CO<sub>2</sub> và H<sub>2</sub>O, ít tạo khói bụi độc hại hơn than đá.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Thanh nút thao tác lớn ở cuối phiếu -->
+    <div class="mt-8 pb-6 flex flex-wrap items-center justify-center gap-4">
+      <button
+        type="button"
+        onclick="toggleAllBlanksCurrentTab()"
+        class="action-btn px-7 py-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xl cursor-pointer"
+      >
+        ✨ Mở / Ẩn hết chỗ trống
+      </button>
+      <button
+        type="button"
+        onclick="gradeCurrentTab()"
+        class="action-btn px-8 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xl cursor-pointer"
+      >
+        ✅ Chấm bài tập kéo thả / chọn chất
+      </button>
+      <button
+        type="button"
+        onclick="toggleAnswers()"
+        class="action-btn px-7 py-4 rounded-2xl bg-blue-800 hover:bg-blue-900 text-white font-extrabold text-xl cursor-pointer"
+      >
+        👁️ Hiện / Ẩn khung đáp án
+      </button>
+      <button
+        type="button"
+        onclick="switchTab(currentTab === 'bai22' ? 'bai23' : 'bai22')"
+        class="action-btn px-7 py-4 rounded-2xl bg-indigo-100 hover:bg-indigo-200 text-indigo-950 border-2 border-indigo-300 font-extrabold text-xl cursor-pointer"
+      >
+        ➡️ Chuyển sang bài còn lại
+      </button>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       HỘP THOẠI KẾT QUẢ / XÁC NHẬN (KHÔNG DÙNG ALERT/CONFIRM)
+       ========================================================================= -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-4 border-blue-200 text-center space-y-5">
+      <div id="modal-icon" class="text-5xl">🎉</div>
+      <h3 id="modal-title" class="text-2xl sm:text-3xl font-black text-blue-950">Kết quả chấm điểm</h3>
+      <p id="modal-body" class="text-lg sm:text-xl text-slate-700 font-medium leading-relaxed"></p>
+      <div id="modal-actions" class="flex flex-wrap justify-center gap-3 pt-2"></div>
+    </div>
+  </div>
+
+  <!-- Thông báo Toast nhẹ góc dưới -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-2xl bg-blue-950 text-white font-bold text-base sm:text-lg shadow-xl border-2 border-blue-400"></div>
+
+  <!-- =========================================================================
+       LOGIC TƯƠNG TÁC JAVASCRIPT HOÀN CHỈNH
+       ========================================================================= -->
+  <script>
+    /* =========================================================================
+       1. TRẠNG THÁI ỨNG DỤNG & DỮ LIỆU BÀI TẬP
+       ========================================================================= */
+    let currentTab = 'bai22';
+    let soundEnabled = true;
+    let wordBankVisible = true;
+    let answersVisible = false;
+    let fontScale = 1.0;
+    let lastFocusedInput = null;
+    let selectedChipState = null; // { group, id }
+    let synth = null;
+
+    // Dữ liệu thẻ kéo thả Bài 22 - Câu 2
+    const B22_C2_ITEMS = [
+      { id: 'c2_ch4', label: 'CH<sub>4</sub>', answer: 'organic' },
+      { id: 'c2_co2', label: 'CO<sub>2</sub>', answer: 'inorganic' },
+      { id: 'c2_c2h6o', label: 'C<sub>2</sub>H<sub>6</sub>O', answer: 'organic' },
+      { id: 'c2_caco3', label: 'CaCO<sub>3</sub>', answer: 'inorganic' },
+      { id: 'c2_c6h12o6', label: 'C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>', answer: 'organic' },
+      { id: 'c2_ch3cooh', label: 'CH<sub>3</sub>COOH', answer: 'organic' }
+    ];
+
+    // Dữ liệu thẻ kéo thả Bài 22 - Câu 7
+    const B22_C7_ITEMS = [
+      { id: 'c7_ch4', label: 'CH<sub>4</sub>', answer: 'hc' },
+      { id: 'c7_c2h4', label: 'C<sub>2</sub>H<sub>4</sub>', answer: 'hc' },
+      { id: 'c7_ch3cl', label: 'CH<sub>3</sub>Cl', answer: 'deriv' },
+      { id: 'c7_c2h5oh', label: 'C<sub>2</sub>H<sub>5</sub>OH', answer: 'deriv' },
+      { id: 'c7_ch3cooh', label: 'CH<sub>3</sub>COOH', answer: 'deriv' },
+      { id: 'c7_c3h8', label: 'C<sub>3</sub>H<sub>8</sub>', answer: 'hc' }
+    ];
+
+    // Dữ liệu chọn nhiều đáp án Bài 23 - Câu 2
+    const B23_C2_ITEMS = [
+      { id: 'a_ch4', label: 'CH<sub>4</sub>', isAlkane: true },
+      { id: 'a_c2h4', label: 'C<sub>2</sub>H<sub>4</sub>', isAlkane: false },
+      { id: 'a_c2h6', label: 'C<sub>2</sub>H<sub>6</sub>', isAlkane: true },
+      { id: 'a_c2h5oh', label: 'C<sub>2</sub>H<sub>5</sub>OH', isAlkane: false },
+      { id: 'a_c3h8', label: 'C<sub>3</sub>H<sub>8</sub>', isAlkane: true }
+    ];
+
+    // Vị trí hiện tại của các thẻ kéo thả
+    let placements = {
+      b22_c2: {},
+      b22_c7: {}
+    };
+
+    // Tập hợp các chất alkane đã chọn ở Bài 23 Câu 2
+    let selectedAlkanes = new Set();
+
+    // Tập hợp các ô chỗ trống đã bấm mở đáp án
+    let revealedBlanks = new Set();
+
+    // Đáp án chi tiết cho từng chỗ trống khi bấm vào
+    const BLANK_ANSWERS = {
+      // Bài 22
+      b22_c1_1: { html: 'carbon' },
+      b22_c1_2: { html: 'các oxide của carbon (CO, CO<sub>2</sub>), muối carbonate, carbide,...' },
+      b22_c1_3: { html: 'các hợp chất hữu cơ' },
+      b22_c3_1: { html: 'thành phần nguyên tố' },
+      b22_c3_2: { html: 'số lượng nguyên tử' },
+      b22_c3_3: { html: 'thành phần phân tử' },
+      b22_c3_4: { html: 'trật tự liên kết' },
+      b22_c4_1: { html: 'CH<sub>3</sub>–CH<sub>3</sub>', block: true },
+      b22_c4_2: { html: 'CH<sub>2</sub>=CH<sub>2</sub>', block: true },
+      b22_c4_3: { html: 'CH<sub>3</sub>–CH<sub>2</sub>–OH', block: true },
+      b22_c5_1: { html: 'IV', compact: true },
+      b22_c5_2: { html: 'không phân nhánh' },
+      b22_c5_3: { html: 'phân nhánh' },
+      b22_c5_4: { html: 'vòng' },
+      b22_c5_5: { html: 'thành phần phân tử' },
+      b22_c5_6: { html: 'cấu tạo hóa học' },
+      b22_c6_1: { html: 'carbon' },
+      b22_c6_2: { html: 'hydrogen' },
+      b22_c6_3: { html: 'oxygen, nitrogen, chlorine,...' },
+
+      // Bài 23
+      b23_c1_1: { html: 'carbon' },
+      b23_c1_2: { html: 'hydrogen' },
+      b23_c1_3: { html: 'hở', compact: true },
+      b23_c1_4: { html: 'đơn', compact: true },
+      b23_c3_f1: { html: 'CH<sub>4</sub>', block: true },
+      b23_c3_n1: { html: 'methane', block: true },
+      b23_c3_f2: { html: 'CH<sub>3</sub>–CH<sub>3</sub>', block: true },
+      b23_c3_n2: { html: 'ethane', block: true },
+      b23_c3_f3: { html: 'CH<sub>3</sub>–CH<sub>2</sub>–CH<sub>3</sub>', block: true },
+      b23_c3_n3: { html: 'propane', block: true },
+      b23_c3_f4: { html: 'CH<sub>3</sub>–CH<sub>2</sub>–CH<sub>2</sub>–CH<sub>3</sub>', block: true },
+      b23_c3_n4: { html: 'butane', block: true },
+      b23_c4_1: { html: 'C<sub>n</sub>H<sub>2n+2</sub>' },
+      b23_c4_2: { html: '2', compact: true },
+      b23_c4_3: { html: '-ane', compact: true },
+      b23_c5_1: { html: 'Có các giọt nước nhỏ đọng trên thành bình', block: true },
+      b23_c5_2: { html: 'Nước (H<sub>2</sub>O)', block: true },
+      b23_c5_3: { html: 'Nước vôi trong bị vẩn đục', block: true },
+      b23_c5_4: { html: 'Carbon dioxide (CO<sub>2</sub>)', block: true },
+      b23_c6_1: { html: 'carbon dioxide (CO<sub>2</sub>)' },
+      b23_c6_2: { html: 'nước (H<sub>2</sub>O)' },
+      b23_c6_3: { html: 'nhiệt', compact: true },
+      b23_c6_4: { html: 'carbon monoxide (CO)' },
+      b23_eq1_a: { html: '1', compact: true },
+      b23_eq1_b: { html: '2', compact: true },
+      b23_eq1_p: { html: 'CO<sub>2</sub> + 2H<sub>2</sub>O', flex: true },
+      b23_eq2_a: { html: '2', compact: true },
+      b23_eq2_b: { html: '7', compact: true },
+      b23_eq2_p: { html: '4CO<sub>2</sub> + 6H<sub>2</sub>O', flex: true },
+      b23_eq3_a: { html: '2', compact: true },
+      b23_eq3_b: { html: '13', compact: true },
+      b23_eq3_p: { html: '8CO<sub>2</sub> + 10H<sub>2</sub>O', flex: true },
+      b23_c8_1: { html: 'Khí gas (propane, butane) dùng đun nấu, bật lửa, sưởi ấm', block: true },
+      b23_c8_2: { html: 'Xăng, dầu diesel, dầu hỏa chạy động cơ ô tô, xe máy, máy bay', block: true },
+      b23_c8_3: { html: 'Nến (paraffin) dùng để thắp sáng, sưởi ấm', block: true },
+      b23_vandung: {
+        html: 'Vì phản ứng cháy của alkane tỏa nhiều nhiệt, nguồn cung cấp dồi dào trong tự nhiên (dầu mỏ, khí thiên nhiên), dễ cháy, dễ bảo quản và vận chuyển.',
+        block: true
+      }
+    };
+
+    // Cấu hình chấm tập không phân biệt thứ tự
+    const UNORDERED_GROUPS = {
+      b22_chains: [
+        ['không phân nhánh', 'khong phan nhanh', 'thẳng', 'thang', 'không nhánh', 'khong nhanh'],
+        ['phân nhánh', 'phan nhanh', 'nhánh', 'nhanh'],
+        ['vòng', 'vong']
+      ],
+      b22_props: [
+        ['thành phần', 'thanh phan'],
+        ['cấu tạo', 'cau tao']
+      ],
+      b22_hc_elems: [
+        ['carbon', 'cacbon', 'c'],
+        ['hydrogen', 'hidro', 'hiđro', 'h']
+      ],
+      b23_hc_elems: [
+        ['carbon', 'cacbon', 'c'],
+        ['hydrogen', 'hidro', 'hiđro', 'h']
+      ],
+      b23_burn_prod: [
+        ['co2', 'carbon dioxide', 'cacbonic'],
+        ['h2o', 'nước', 'nuoc']
+      ]
+    };
+
+    /* =========================================================================
+       2. ÂM THANH PHẢN HỒI BẰNG TONE.JS
+       ========================================================================= */
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        if (typeof Tone === 'undefined') return;
+        if (Tone.context.state !== 'running') {
+          Tone.start().catch(() => {});
+        }
+        if (!synth) {
+          synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: 'triangle' },
+            envelope: { attack: 0.01, decay: 0.15, sustain: 0.05, release: 0.25 }
+          }).toDestination();
+          synth.volume.value = -10;
+        }
+        const now = Tone.now();
+        if (type === 'click') {
+          synth.triggerAttackRelease('C5', '16n', now);
+        } else if (type === 'drop') {
+          synth.triggerAttackRelease('E5', '16n', now);
+        } else if (type === 'success') {
+          synth.triggerAttackRelease(['C5', 'E5', 'G5'], '8n', now);
+        } else if (type === 'warn') {
+          synth.triggerAttackRelease('A3', '8n', now);
+        }
+      } catch (e) {
+        // Bỏ qua lỗi âm thanh nếu trình duyệt chặn autoplay
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('btn-sound');
+      btn.textContent = soundEnabled ? '🔊 Âm thanh' : '🔇 Đã tắt';
+      if (soundEnabled) playSound('click');
+    }
+
+    /* =========================================================================
+       3. CHUYỂN TAB, CỠ CHỮ, TOÀN MÀN HÌNH, NGÂN HÀNG TỪ
+       ========================================================================= */
+    function switchTab(tabId) {
+      currentTab = tabId;
+      playSound('click');
+
+      document.getElementById('panel-bai22').classList.toggle('hidden', tabId !== 'bai22');
+      document.getElementById('panel-bai23').classList.toggle('hidden', tabId !== 'bai23');
+
+      const btn22 = document.getElementById('tab-btn-22');
+      const btn23 = document.getElementById('tab-btn-23');
+      btn22.classList.toggle('active', tabId === 'bai22');
+      btn23.classList.toggle('active', tabId === 'bai23');
+
+      // Cập nhật badge số bài trên nút tab
+      const b22Span = btn22.querySelector('span:first-child');
+      const b23Span = btn23.querySelector('span:first-child');
+      if (tabId === 'bai22') {
+        b22Span.className = 'inline-flex items-center justify-center w-8 h-8 rounded-xl bg-white/20 text-sm sm:text-base font-black';
+        b23Span.className = 'inline-flex items-center justify-center w-8 h-8 rounded-xl bg-blue-100 text-blue-900 text-sm sm:text-base font-black';
+      } else {
+        b23Span.className = 'inline-flex items-center justify-center w-8 h-8 rounded-xl bg-white/20 text-sm sm:text-base font-black';
+        b22Span.className = 'inline-flex items-center justify-center w-8 h-8 rounded-xl bg-blue-100 text-blue-900 text-sm sm:text-base font-black';
+      }
+
+      selectedChipState = null;
+      lastFocusedInput = null;
+      updateRevealAllButtonLabel();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeFontScale(delta) {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round((fontScale + delta) * 10) / 10));
+      document.documentElement.style.setProperty('--base-font-scale', fontScale);
+      document.getElementById('font-scale-label').textContent = Math.round(fontScale * 100) + '%';
+      playSound('click');
+    }
+
+    function toggleWordBank() {
+      wordBankVisible = !wordBankVisible;
+      document.querySelectorAll('.word-bank-box').forEach(el => {
+        el.classList.toggle('hidden', !wordBankVisible);
+      });
+      const btn = document.getElementById('btn-wordbank');
+      if (btn) btn.textContent = wordBankVisible ? '💡 Gợi ý từ: BẬT' : '💡 Gợi ý từ: ẨN';
+      playSound('click');
+    }
+
+    /* =========================================================================
+       3B. CHUYỂN ĐỔI CÁC CHỖ TRỐNG THÀNH NÚT BẤM HIỆN ĐÁP ÁN TRỰC TIẾP
+       ========================================================================= */
+    function convertBlanksToClickReveal() {
+      const blanks = document.querySelectorAll('input[data-tab], textarea[data-tab]');
+      blanks.forEach(el => {
+        const id = el.id;
+        const tab = el.dataset.tab;
+        const cfg = BLANK_ANSWERS[id] || { html: el.dataset.display || '' };
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = id;
+        btn.dataset.blankId = id;
+        btn.dataset.tab = tab;
+        btn.title = 'Bấm vào để hiện hoặc ẩn đáp án';
+
+        let cls = 'reveal-blank';
+        if (cfg.block) cls += ' is-block';
+        if (cfg.compact) cls += ' is-compact';
+        if (cfg.flex) cls += ' flex-1 min-w-[220px]';
+        if (!cfg.block && !cfg.compact && !cfg.flex) cls += ' min-w-[11rem]';
+        btn.className = cls;
+
+        btn.addEventListener('click', () => {
+          toggleSingleBlank(id);
+        });
+
+        el.replaceWith(btn);
+      });
+      renderAllRevealBlanks();
+    }
+
+    function renderSingleRevealBlank(id) {
+      const btn = document.querySelector(`button.reveal-blank[data-blank-id="${id}"]`);
+      if (!btn) return;
+      const cfg = BLANK_ANSWERS[id] || { html: '' };
+      const isOpen = revealedBlanks.has(id);
+
+      btn.classList.toggle('is-revealed', isOpen);
+      if (isOpen) {
+        btn.innerHTML = `<span>${cfg.html}</span>`;
+      } else {
+        btn.innerHTML = cfg.compact
+          ? '<span>👆 ?</span>'
+          : '<span>👆 Bấm hiện đáp án</span>';
+      }
+    }
+
+    function renderAllRevealBlanks() {
+      document.querySelectorAll('button.reveal-blank').forEach(btn => {
+        renderSingleRevealBlank(btn.dataset.blankId);
+      });
+      updateRevealAllButtonLabel();
+    }
+
+    function toggleSingleBlank(id) {
+      if (revealedBlanks.has(id)) {
+        revealedBlanks.delete(id);
+        playSound('click');
+      } else {
+        revealedBlanks.add(id);
+        playSound('drop');
+      }
+      renderSingleRevealBlank(id);
+      updateRevealAllButtonLabel();
+      saveState();
+      updateProgress();
+    }
+
+    function getTabBlankButtons(tabId) {
+      const panel = document.getElementById('panel-' + tabId);
+      return panel ? Array.from(panel.querySelectorAll('button.reveal-blank')) : [];
+    }
+
+    function updateRevealAllButtonLabel() {
+      const btn = document.getElementById('btn-reveal-all');
+      if (!btn) return;
+      const tabBlanks = getTabBlankButtons(currentTab);
+      const allOpen = tabBlanks.length > 0 && tabBlanks.every(b => revealedBlanks.has(b.dataset.blankId));
+      btn.textContent = allOpen ? '🙈 Ẩn hết chỗ trống' : '✨ Mở hết chỗ trống';
+    }
+
+    function toggleAllBlanksCurrentTab() {
+      const tabBlanks = getTabBlankButtons(currentTab);
+      const allOpen = tabBlanks.length > 0 && tabBlanks.every(b => revealedBlanks.has(b.dataset.blankId));
+      tabBlanks.forEach(b => {
+        if (allOpen) {
+          revealedBlanks.delete(b.dataset.blankId);
+        } else {
+          revealedBlanks.add(b.dataset.blankId);
+        }
+      });
+      playSound(allOpen ? 'click' : 'success');
+      renderAllRevealBlanks();
+      saveState();
+      updateProgress();
+    }
+
+    function toggleAnswers() {
+      answersVisible = !answersVisible;
+      document.querySelectorAll('.answer-reveal').forEach(el => {
+        el.classList.toggle('hidden', !answersVisible);
+      });
+      document.getElementById('btn-toggle-answers').textContent = answersVisible ? '🙈 Ẩn đáp án' : '👁️ Xem đáp án';
+      playSound('click');
+    }
+
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {
+            showToast('Trình duyệt hiện không hỗ trợ bật toàn màn hình tự động.');
+          });
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (err) {
+        showToast('Không thể chuyển chế độ toàn màn hình trong khung này.');
+      }
+    }
+
+    /* =========================================================================
+       4. HỖ TRỢ ĐIỀN TỪ NHANH TỪ NGÂN HÀNG TỪ
+       ========================================================================= */
+    function fillActiveInput(text) {
+      playSound('click');
+      const target = getActiveOrFirstEmptyInput();
+      if (!target) {
+        showToast('Hãy bấm vào một ô trống cần điền trước nhé!');
+        return;
+      }
+      target.value = text;
+      target.classList.remove('is-correct', 'is-wrong', 'is-partial');
+      target.focus();
+      saveState();
+      updateProgress();
+    }
+
+    function appendToActiveInput(snippet) {
+      playSound('click');
+      const target = getActiveOrFirstEmptyInput();
+      if (!target) {
+        showToast('Hãy bấm vào ô công thức trước rồi chọn ký hiệu!');
+        return;
+      }
+      target.value = (target.value || '') + snippet;
+      target.classList.remove('is-correct', 'is-wrong', 'is-partial');
+      target.focus();
+      saveState();
+      updateProgress();
+    }
+
+    function getActiveOrFirstEmptyInput() {
+      if (lastFocusedInput && document.body.contains(lastFocusedInput)) {
+        const panel = document.getElementById('panel-' + currentTab);
+        if (panel && panel.contains(lastFocusedInput)) {
+          return lastFocusedInput;
+        }
+      }
+      const panel = document.getElementById('panel-' + currentTab);
+      const inputs = panel.querySelectorAll('input[data-tab], textarea[data-tab]');
+      for (const inp of inputs) {
+        if (!inp.value.trim()) return inp;
+      }
+      return inputs[0] || null;
+    }
+
+    /* =========================================================================
+       5. KÉO THẢ & BẤM CHỌN PHÂN LOẠI CHẤT (BÀI 22 - CÂU 2 & CÂU 7)
+       ========================================================================= */
+    function initPlacements() {
+      B22_C2_ITEMS.forEach(item => {
+        if (!placements.b22_c2[item.id]) placements.b22_c2[item.id] = 'pool';
+      });
+      B22_C7_ITEMS.forEach(item => {
+        if (!placements.b22_c7[item.id]) placements.b22_c7[item.id] = 'pool';
+      });
+    }
+
+    function renderSortGroup(groupKey, items, zonesMap) {
+      // Xóa cũ
+      Object.values(zonesMap).forEach(elId => {
+        const el = document.getElementById(elId);
+        if (el) el.innerHTML = '';
+      });
+
+      items.forEach(item => {
+        const zone = placements[groupKey][item.id] || 'pool';
+        const container = document.getElementById(zonesMap[zone]);
+        if (!container) return;
+
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.draggable = true;
+        chip.dataset.id = item.id;
+        chip.dataset.group = groupKey;
+        chip.innerHTML = item.label;
+        chip.className = 'chem-chip px-4 py-2.5 rounded-2xl bg-white border-2 border-blue-300 text-blue-950 font-extrabold text-xl sm:text-2xl hover:bg-blue-50';
+
+        if (selectedChipState && selectedChipState.group === groupKey && selectedChipState.id === item.id) {
+          chip.classList.add('selected-chip');
+        }
+
+        // Bấm chọn thẻ (hoặc bấm lại để trả về kho nếu đang ở cột)
+        chip.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playSound('click');
+          if (selectedChipState && selectedChipState.group === groupKey && selectedChipState.id === item.id) {
+            // Nếu đang ở cột phân loại mà bấm lần 2 -> trả về kho
+            if (zone !== 'pool') {
+              placements[groupKey][item.id] = 'pool';
+            }
+            selectedChipState = null;
+          } else {
+            selectedChipState = { group: groupKey, id: item.id };
+          }
+          renderAllSortGroups();
+          saveState();
+          updateProgress();
+        });
+
+        // Kéo thả chuẩn HTML5
+        chip.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/plain', JSON.stringify({ group: groupKey, id: item.id }));
+          selectedChipState = { group: groupKey, id: item.id };
+        });
+
+        container.appendChild(chip);
+      });
+
+      // Hiển thị chữ nhắc nhẹ nếu khung trống
+      Object.entries(zonesMap).forEach(([zoneKey, elId]) => {
+        const el = document.getElementById(elId);
+        if (el && el.children.length === 0) {
+          const hint = document.createElement('span');
+          hint.className = 'text-slate-400 font-semibold text-base sm:text-lg italic m-auto pointer-events-none';
+          hint.textContent = zoneKey === 'pool' ? '🎉 Đã phân loại hết các chất!' : 'Thả hoặc bấm để đặt chất vào đây';
+          el.appendChild(hint);
+        }
+      });
+    }
+
+    function renderAllSortGroups() {
+      renderSortGroup('b22_c2', B22_C2_ITEMS, {
+        pool: 'pool-b22-c2',
+        organic: 'zone-b22-c2-organic',
+        inorganic: 'zone-b22-c2-inorganic'
+      });
+
+      renderSortGroup('b22_c7', B22_C7_ITEMS, {
+        pool: 'pool-b22-c7',
+        hc: 'zone-b22-c7-hc',
+        deriv: 'zone-b22-c7-deriv'
+      });
+    }
+
+    function placeSelectedChip(groupKey, targetZone) {
+      if (!selectedChipState || selectedChipState.group !== groupKey) return;
+      placements[groupKey][selectedChipState.id] = targetZone;
+      selectedChipState = null;
+      playSound('drop');
+      renderAllSortGroups();
+      saveState();
+      updateProgress();
+    }
+
+    function setupDropZones() {
+      document.querySelectorAll('.drop-zone').forEach(zone => {
+        zone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          zone.classList.add('drag-over');
+        });
+        zone.addEventListener('dragleave', () => {
+          zone.classList.remove('drag-over');
+        });
+        zone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          zone.classList.remove('drag-over');
+          try {
+            const data = JSON.parse(e.dataTransfer.getData('text/plain'));
+            if (data.group === zone.dataset.group) {
+              placements[data.group][data.id] = zone.dataset.zone;
+              selectedChipState = null;
+              playSound('drop');
+              renderAllSortGroups();
+              saveState();
+              updateProgress();
+            }
+          } catch (err) {}
+        });
+      });
+    }
+
+    /* =========================================================================
+       6. BÀI 23 - CÂU 2: BẤM CHỌN CÁC CHẤT THUỘC LOẠI ALKANE
+       ========================================================================= */
+    function renderAlkaneSelector() {
+      const grid = document.getElementById('alkane-select-grid');
+      const preview = document.getElementById('alkane-selected-preview');
+      grid.innerHTML = '';
+
+      B23_C2_ITEMS.forEach(item => {
+        const isSelected = selectedAlkanes.has(item.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.alkaneId = item.id;
+        btn.innerHTML = `${isSelected ? '✓ ' : ''}${item.label}`;
+        btn.className = isSelected
+          ? 'action-btn px-5 py-3 rounded-2xl bg-blue-800 text-white border-2 border-blue-950 font-extrabold text-xl sm:text-2xl cursor-pointer'
+          : 'action-btn px-5 py-3 rounded-2xl bg-white text-blue-950 border-2 border-blue-300 hover:bg-blue-50 font-extrabold text-xl sm:text-2xl cursor-pointer';
+
+        btn.addEventListener('click', () => {
+          playSound('click');
+          if (selectedAlkanes.has(item.id)) {
+            selectedAlkanes.delete(item.id);
+          } else {
+            selectedAlkanes.add(item.id);
+          }
+          renderAlkaneSelector();
+          saveState();
+          updateProgress();
+        });
+
+        grid.appendChild(btn);
+      });
+
+      if (selectedAlkanes.size === 0) {
+        preview.innerHTML = '<span class="text-slate-400 font-normal">Chưa chọn chất nào</span>';
+      } else {
+        const labels = B23_C2_ITEMS.filter(i => selectedAlkanes.has(i.id)).map(i => i.label);
+        preview.innerHTML = labels.join(', ');
+      }
+    }
+
+    /* =========================================================================
+       7. MÔ PHỎNG THÍ NGHIỆM ĐỐT CHÁY BUTANE (BÀI 23 - CÂU 5)
+       ========================================================================= */
+    function runButaneSim(step) {
+      const flame = document.getElementById('sim-flame');
+      const drops = document.getElementById('sim-water-drops');
+      const limewater = document.getElementById('sim-limewater');
+      const status = document.getElementById('sim-status-text');
+
+      playSound('click');
+      if (step === 0) {
+        flame.setAttribute('opacity', '0');
+        drops.setAttribute('opacity', '0');
+        limewater.setAttribute('opacity', '0');
+        limewater.setAttribute('fill', '#e0f2fe');
+        status.innerHTML = 'Nhấn <strong>Bước 1</strong> để đốt khí butane dưới miệng bình tam giác khô, sau đó nhấn <strong>Bước 2</strong> để rót nước vôi trong vào bình!';
+      } else if (step === 1) {
+        flame.setAttribute('opacity', '1');
+        limewater.setAttribute('opacity', '0');
+        status.innerHTML = '🔥 <strong>Bước 1:</strong> Khí butane (C<sub>4</sub>H<sub>10</sub>) cháy tỏa nhiều nhiệt. Quan sát thành bình tam giác thấy <strong>xuất hiện nhiều giọt nước nhỏ mờ bám trên thành bình</strong>!';
+        setTimeout(() => {
+          drops.setAttribute('opacity', '1');
+          playSound('drop');
+        }, 450);
+      } else if (step === 2) {
+        flame.setAttribute('opacity', '0');
+        drops.setAttribute('opacity', '1');
+        limewater.setAttribute('opacity', '0.92');
+        limewater.setAttribute('fill', '#e0f2fe');
+        status.innerHTML = '💧 <strong>Bước 2:</strong> Đang rót nước vôi trong Ca(OH)<sub>2</sub> vào bình và lắc nhẹ...';
+        setTimeout(() => {
+          limewater.setAttribute('fill', '#f1f5f9');
+          limewater.setAttribute('stroke', '#94a3b8');
+          limewater.setAttribute('stroke-width', '1.5');
+          status.innerHTML = '🥛 <strong>Kết quả Bước 2:</strong> Nước vôi trong <strong>bị vẩn đục trắng</strong> do tác dụng với khí CO<sub>2</sub> sinh ra trong bình!';
+          playSound('success');
+        }, 650);
+      }
+    }
+
+    /* =========================================================================
+       8. CHUẨN HÓA VĂN BẢN & CHẤM ĐIỂM THÔNG MINH
+       ========================================================================= */
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, ch => '0123456789'['₀₁₂₃₄₅₆₇₈₉'.indexOf(ch)])
+        .replace(/[–—−]/g, '-')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function normalizeFormula(str) {
+      return normalizeText(str).replace(/\s+/g, '');
+    }
+
+    function checkSingleInput(input) {
+      const val = normalizeText(input.value);
+      const type = input.dataset.answerType;
+      if (!val) return false;
+
+      if (type === 'keywords') {
+        const accepted = (input.dataset.accept || '').split('|').map(normalizeText);
+        return accepted.includes(val);
+      }
+      if (type === 'includes_any') {
+        const accepted = (input.dataset.accept || '').split('|').map(normalizeText);
+        return accepted.some(kw => kw && val.includes(kw));
+      }
+      if (type === 'formula') {
+        const fVal = normalizeFormula(input.value);
+        const accepted = (input.dataset.accept || '').split('|').map(normalizeFormula);
+        return accepted.includes(fVal);
+      }
+      return false;
+    }
+
+    // Chấm tập các ô không phân biệt thứ tự (ví dụ: 3 loại mạch carbon, 2 nguyên tố C và H...)
+    function gradeUnorderedGroup(groupName, tabId) {
+      const inputs = Array.from(document.querySelectorAll(`input[data-tab="${tabId}"][data-unordered-group="${groupName}"]`));
+      const buckets = UNORDERED_GROUPS[groupName] || [];
+      const usedBucketIdx = new Set();
+      let correctCount = 0;
+
+      inputs.forEach(inp => {
+        const val = normalizeText(inp.value);
+        let matched = false;
+        if (val) {
+          for (let i = 0; i < buckets.length; i++) {
+            if (usedBucketIdx.has(i)) continue;
+            const hit = buckets[i].some(kw => val === kw || (kw.length > 2 && val.includes(kw)));
+            if (hit) {
+              usedBucketIdx.add(i);
+              matched = true;
+              break;
+            }
+          }
+        }
+        inp.classList.remove('is-correct', 'is-wrong', 'is-partial');
+        inp.classList.add(matched ? 'is-correct' : 'is-wrong');
+        if (matched) correctCount++;
+      });
+
+      return { correct: correctCount, total: inputs.length };
+    }
+
+    // Chấm phương trình hóa học Bài 23 - Câu 7 (chấp nhận cả hệ số nguyên & phân số, không phân biệt thứ tự CO2 và H2O)
+    function gradeEquations() {
+      const specs = [
+        {
+          id: 1,
+          validSets: [
+            { a: ['', '1'], b: ['2'], prods: ['co2+2h2o', '2h2o+co2', '1co2+2h2o', '2h2o+1co2'] }
+          ]
+        },
+        {
+          id: 2,
+          validSets: [
+            { a: ['2'], b: ['7'], prods: ['4co2+6h2o', '6h2o+4co2'] },
+            { a: ['', '1'], b: ['7/2', '3.5', '3,5'], prods: ['2co2+3h2o', '3h2o+2co2'] }
+          ]
+        },
+        {
+          id: 3,
+          validSets: [
+            { a: ['2'], b: ['13'], prods: ['8co2+10h2o', '10h2o+8co2'] },
+            { a: ['', '1'], b: ['13/2', '6.5', '6,5'], prods: ['4co2+5h2o', '5h2o+4co2'] }
+          ]
+        }
+      ];
+
+      let correct = 0;
+      const total = specs.length;
+
+      specs.forEach(spec => {
+        const inA = document.getElementById(`b23_eq${spec.id}_a`);
+        const inB = document.getElementById(`b23_eq${spec.id}_b`);
+        const inP = document.getElementById(`b23_eq${spec.id}_p`);
+        const vA = normalizeFormula(inA.value);
+        const vB = normalizeFormula(inB.value);
+        const vP = normalizeFormula(inP.value);
+
+        const isRight = spec.validSets.some(s =>
+          s.a.includes(vA) && s.b.includes(vB) && s.prods.includes(vP)
+        );
+
+        [inA, inB, inP].forEach(el => {
+          el.classList.remove('is-correct', 'is-wrong');
+          el.classList.add(isRight ? 'is-correct' : 'is-wrong');
+        });
+        if (isRight) correct++;
+      });
+
+      return { correct, total };
+    }
+
+    function gradeCurrentTab() {
+      let correct = 0;
+      let total = 0;
+
+      // Chấm các bài tập tương tác kéo thả / bấm chọn của bài hiện tại
+      if (currentTab === 'bai22') {
+        // Câu 2 & Câu 7 phân loại thẻ kéo thả
+        [
+          { key: 'b22_c2', items: B22_C2_ITEMS },
+          { key: 'b22_c7', items: B22_C7_ITEMS }
+        ].forEach(grp => {
+          grp.items.forEach(item => {
+            total++;
+            const placed = placements[grp.key][item.id];
+            const ok = placed === item.answer;
+            if (ok) correct++;
+            const chipEl = document.querySelector(`.chem-chip[data-group="${grp.key}"][data-id="${item.id}"]`);
+            if (chipEl) {
+              chipEl.style.borderColor = ok ? '#10b981' : '#f43f5e';
+              chipEl.style.backgroundColor = ok ? '#ecfdf5' : '#fff1f2';
+              chipEl.style.color = ok ? '#065f46' : '#9f1239';
+            }
+          });
+        });
+      } else {
+        // Bài 23 - Câu 2 chọn Alkane
+        B23_C2_ITEMS.forEach(item => {
+          total++;
+          const chosen = selectedAlkanes.has(item.id);
+          const ok = chosen === item.isAlkane;
+          if (ok) correct++;
+          const btn = document.querySelector(`button[data-alkane-id="${item.id}"]`);
+          if (btn) {
+            btn.style.boxShadow = ok
+              ? '0 0 0 3px #10b981'
+              : '0 0 0 3px #f43f5e';
+          }
+        });
+      }
+
+      const score10 = total > 0 ? Math.round((correct / total) * 100) / 10 : 0;
+      const badge = document.getElementById('score-badge');
+      const taskLabel = currentTab === 'bai22' ? 'Bài tập kéo thả Bài 22' : 'Bài tập chọn Alkane Bài 23';
+      badge.textContent = `Điểm ${currentTab === 'bai22' ? 'Bài 22' : 'Bài 23'}: ${score10}/10 (${correct}/${total} ý đúng)`;
+
+      if (score10 >= 8) {
+        playSound('success');
+      } else {
+        playSound('warn');
+      }
+
+      const praise = score10 === 10
+        ? 'Xuất sắc! Em đã phân loại chính xác tuyệt đối!'
+        : score10 >= 8
+          ? 'Rất tốt! Hãy kiểm tra lại một vài thẻ viền đỏ để đạt điểm tối đa nhé!'
+          : 'Cố lên nhé! Các thẻ viền xanh là đúng, thẻ viền đỏ cần xếp lại.';
+
+      openModal(
+        score10 >= 8 ? '🏆' : '📝',
+        `Điểm số: ${score10} / 10`,
+        `Em làm đúng <strong>${correct} / ${total}</strong> chất trong <strong>${taskLabel}</strong>.<br><span class="text-blue-900 font-semibold mt-2 block">${praise}</span>`,
+        [
+          { text: 'Xem lại bài', primary: true, action: closeModal },
+          {
+            text: '👁️ Hiện đáp án chuẩn',
+            primary: false,
+            action: () => {
+              if (!answersVisible) toggleAnswers();
+              closeModal();
+            }
+          }
+        ]
+      );
+    }
+
+    /* =========================================================================
+       9. THANH TIẾN ĐỘ & LƯU NHÁP LOCALSTORAGE
+       ========================================================================= */
+    function updateProgress() {
+      const tabBlanks = getTabBlankButtons(currentTab);
+      let filled = 0;
+      let total = tabBlanks.length;
+
+      tabBlanks.forEach(btn => {
+        if (revealedBlanks.has(btn.dataset.blankId)) filled++;
+      });
+
+      if (currentTab === 'bai22') {
+        total += B22_C2_ITEMS.length + B22_C7_ITEMS.length;
+        B22_C2_ITEMS.forEach(i => { if (placements.b22_c2[i.id] !== 'pool') filled++; });
+        B22_C7_ITEMS.forEach(i => { if (placements.b22_c7[i.id] !== 'pool') filled++; });
+      } else {
+        total += 1;
+        if (selectedAlkanes.size > 0) filled++;
+      }
+
+      const pct = total > 0 ? Math.round((filled / total) * 100) : 0;
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('progress-label').textContent = `Tiến độ ${currentTab === 'bai22' ? 'Bài 22' : 'Bài 23'}: ${pct}%`;
+    }
+
+    function saveState() {
+      try {
+        const syncData = {
+          studentName: document.querySelector('input[data-sync="studentName"]')?.value || '',
+          studentClass: document.querySelector('input[data-sync="studentClass"]')?.value || ''
+        };
+        localStorage.setItem('pht_khtn9_state_v1', JSON.stringify({
+          syncData,
+          placements,
+          selectedAlkanes: Array.from(selectedAlkanes),
+          revealedBlanks: Array.from(revealedBlanks)
+        }));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('pht_khtn9_state_v1');
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.syncData) {
+          document.querySelectorAll('input[data-sync="studentName"]').forEach(el => el.value = parsed.syncData.studentName || '');
+          document.querySelectorAll('input[data-sync="studentClass"]').forEach(el => el.value = parsed.syncData.studentClass || '');
+        }
+        if (parsed.placements) {
+          placements = parsed.placements;
+        }
+        if (Array.isArray(parsed.selectedAlkanes)) {
+          selectedAlkanes = new Set(parsed.selectedAlkanes);
+        }
+        if (Array.isArray(parsed.revealedBlanks)) {
+          revealedBlanks = new Set(parsed.revealedBlanks);
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       10. MODAL XÁC NHẬN LÀM LẠI & TOAST THÔNG BÁO
+       ========================================================================= */
+    function openResetModal() {
+      playSound('click');
+      const tabTitle = currentTab === 'bai22' ? 'Bài 22: Giới thiệu về hợp chất hữu cơ' : 'Bài 23: Alkane';
+      openModal(
+        '🔄',
+        'Làm lại phiếu học tập?',
+        `Em có chắc chắn muốn xóa toàn bộ câu trả lời trong <strong>${tabTitle}</strong> để làm lại từ đầu không?`,
+        [
+          { text: 'Hủy bỏ', primary: false, action: closeModal },
+          {
+            text: 'Đồng ý làm lại',
+            primary: true,
+            danger: true,
+            action: () => {
+              resetCurrentTab();
+              closeModal();
+            }
+          }
+        ]
+      );
+    }
+
+    function resetCurrentTab() {
+      getTabBlankButtons(currentTab).forEach(btn => {
+        revealedBlanks.delete(btn.dataset.blankId);
+      });
+      renderAllRevealBlanks();
+
+      if (currentTab === 'bai22') {
+        B22_C2_ITEMS.forEach(i => placements.b22_c2[i.id] = 'pool');
+        B22_C7_ITEMS.forEach(i => placements.b22_c7[i.id] = 'pool');
+        renderAllSortGroups();
+      } else {
+        selectedAlkanes.clear();
+        renderAlkaneSelector();
+        runButaneSim(0);
+      }
+
+      document.getElementById('score-badge').textContent = 'Điểm hiện tại: Chưa chấm';
+      saveState();
+      updateProgress();
+      showToast('Đã làm mới phiếu học tập!');
+    }
+
+    function openModal(icon, title, bodyHtml, buttons) {
+      document.getElementById('modal-icon').textContent = icon;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+
+      const actionsEl = document.getElementById('modal-actions');
+      actionsEl.innerHTML = '';
+      buttons.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b.text;
+        btn.className = b.danger
+          ? 'action-btn px-6 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-lg cursor-pointer'
+          : b.primary
+            ? 'action-btn px-6 py-3 rounded-2xl bg-blue-800 hover:bg-blue-900 text-white font-extrabold text-lg cursor-pointer'
+            : 'action-btn px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 border-2 border-slate-300 font-bold text-lg cursor-pointer';
+        btn.onclick = b.action;
+        actionsEl.appendChild(btn);
+      });
+
+      const modal = document.getElementById('custom-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('custom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    /* =========================================================================
+       11. KHỞI TẠO KHI TẢI TRANG
+       ========================================================================= */
+    window.onload = function () {
+      initPlacements();
+      loadState();
+      initPlacements(); // Đảm bảo đủ key nếu dữ liệu cũ thiếu
+
+      convertBlanksToClickReveal();
+      renderAllSortGroups();
+      setupDropZones();
+      renderAlkaneSelector();
+
+      // Đồng bộ Họ tên & Lớp giữa 2 tab
+      document.querySelectorAll('input[data-sync]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const key = inp.dataset.sync;
+          document.querySelectorAll(`input[data-sync="${key}"]`).forEach(other => {
+            if (other !== inp) other.value = inp.value;
+          });
+          saveState();
+        });
+      });
+
+      updateProgress();
+    };
+  </script>
+</body>
+</html>
